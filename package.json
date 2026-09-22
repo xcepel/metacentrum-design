@@ -1,0 +1,43 @@
+{
+  "name": "@metacentrum/design-system",
+  "version": "0.1.0",
+  "description": "Shared design tokens and React components for MetaCentrum web properties",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/index.css",
+    "./tokens.css": "./dist/tokens/variables.css",
+    "./mantine-theme": {
+      "types": "./dist/tokens/mantine-theme.d.ts",
+      "import": "./dist/tokens/mantine-theme.js"
+    },
+    "./tailwind-theme.css": "./dist/tokens/tailwind-theme.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build:tokens": "node src/tokens/build.js",
+    "build": "npm run build:tokens && tsup",
+    "dev": "npm run build:tokens && tsup --watch",
+    "typecheck": "npm run build:tokens && tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "style-dictionary": "^4.4.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.0"
+  }
+}

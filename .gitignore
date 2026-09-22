@@ -1,0 +1,9 @@
+node_modules/
+dist/
+
+# regenerated from src/tokens/tokens.json by `npm run build:tokens`
+src/tokens/generated/
+
+*.log
+.DS_Store
+*.tsbuildinfo
