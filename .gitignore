@@ -4,6 +4,15 @@ dist/
 # regenerated from src/tokens/tokens.json by `npm run build:tokens`
 src/tokens/generated/
 
+# regenerated from src/styles/carbon.scss by `npm run build:carbon-css`
+src/styles/generated/
+
 *.log
 .DS_Store
+.idea/
+
+# Windows download metadata
+*:Zone.Identifier
 *.tsbuildinfo
+/playground
+vite.config.ts

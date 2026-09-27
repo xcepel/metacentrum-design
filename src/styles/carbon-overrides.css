@@ -1,0 +1,12 @@
+/*  Overrides for what Carbon hard-codes.
+    Use --mc-* tokens;
+    load after Carbon's CSS.
+*/
+
+.cds--btn {
+  border-radius: var(--mc-radius-button);
+}
+
+.cds--btn:not(.cds--btn--icon-only):not(:has(.cds--btn__icon)) {
+  padding-inline-end: calc(var(--cds-layout-density-padding-inline-local) - 0.0625rem);
+}

@@ -11,6 +11,7 @@ src/
 │   ├── build.js         # Style Dictionary config
 │   └── generated/       # build output, git-ignored
 ├── components/          # Header, Nav, Footer, Button
+│                        # (built on IBM Carbon: @carbon/react)
 └── index.ts             # package entry
 ```
 

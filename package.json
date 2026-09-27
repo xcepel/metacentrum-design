@@ -9,6 +9,7 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/index.css",
+    "./foundation.css": "./dist/foundation.css",
     "./tokens.css": "./dist/tokens/variables.css",
     "./mantine-theme": {
       "types": "./dist/tokens/mantine-theme.d.ts",
@@ -24,9 +25,11 @@
   ],
   "scripts": {
     "build:tokens": "node src/tokens/build.js",
-    "build": "npm run build:tokens && tsup",
-    "dev": "npm run build:tokens && tsup --watch",
-    "typecheck": "npm run build:tokens && tsc --noEmit"
+    "build:carbon-css": "sass --load-path=node_modules --no-source-map --quiet-deps src/styles/carbon-foundation.scss src/styles/generated/carbon-foundation.css && sass --load-path=node_modules --no-source-map --quiet-deps src/styles/carbon-components.scss src/styles/generated/carbon-components.css",
+    "build": "npm run build:tokens && npm run build:carbon-css && tsup && mkdir -p dist/tokens && cp src/tokens/generated/*.css dist/tokens/",
+    "dev": "npm run build:tokens && npm run build:carbon-css && tsup --watch",
+    "typecheck": "npm run build:tokens && tsc --noEmit",
+    "playground": "npm run build:tokens && npm run build:carbon-css && vite"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -34,10 +37,19 @@
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "sass": "^1.105.0",
     "style-dictionary": "^4.4.0",
     "tsup": "^8.5.0",
-    "typescript": "^5.8.0"
+    "typescript": "^5.8.0",
+    "vite": "^8.3.0"
+  },
+  "dependencies": {
+    "@carbon/icons-react": "^11.89.0",
+    "@carbon/react": "^1.117.0",
+    "@carbon/styles": "^1.116.0"
   }
 }

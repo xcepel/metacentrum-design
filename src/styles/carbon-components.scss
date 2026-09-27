@@ -1,0 +1,4 @@
+// Only the Carbon components ours use; class-scoped, so safe unlayered.
+// Add one @use per Carbon component a new component needs (dependencies come along).
+
+@use '@carbon/styles/scss/components/ui-shell'; // Header, MobileMenu

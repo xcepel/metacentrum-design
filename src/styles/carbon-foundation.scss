@@ -1,0 +1,18 @@
+// Carbon's reset and tokens, no components (@carbon/styles' index.scss minus components).
+// Resets element selectors, so apps import it in a low-priority layer.
+
+@forward '@carbon/styles/scss/config';
+@forward '@carbon/styles/scss/spacing';
+@forward '@carbon/styles/scss/border-radius';
+@forward '@carbon/styles/scss/colors' hide $white;
+@forward '@carbon/styles/scss/motion';
+@forward '@carbon/styles/scss/type';
+@forward '@carbon/styles/scss/themes';
+@forward '@carbon/styles/scss/theme';
+
+@use '@carbon/styles/scss/reset';
+// scss/fonts skipped: its ~pkg URLs don't resolve in Vite/esbuild; apps bring their own font.
+@forward '@carbon/styles/scss/grid';
+@forward '@carbon/styles/scss/layer';
+@forward '@carbon/styles/scss/layout';
+@forward '@carbon/styles/scss/zone';
