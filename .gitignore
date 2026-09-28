@@ -12,7 +12,7 @@ src/styles/generated/
 .idea/
 
 # Windows download metadata
-*:Zone.Identifier
+*Zone.Identifier
 *.tsbuildinfo
 /playground
 vite.config.ts
