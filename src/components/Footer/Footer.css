@@ -1,0 +1,52 @@
+/* Footer UI */
+
+.mc-footer {
+  border-block-start: var(--mc-footer-border-width) solid var(--mc-color-brand-400);
+  background: var(--cds-background, #ffffff);
+  color: var(--cds-text-primary, #161616);
+}
+
+.mc-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-inline-size: var(--mc-footer-max-width);
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.mc-footer__info {
+  margin: 0;
+  color: var(--cds-text-secondary, #525252);
+  font-size: 0.875rem;
+}
+
+.mc-footer__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem 4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-footer__logos a:focus-visible {
+  outline: 2px solid var(--cds-focus, var(--mc-color-brand-400));
+  outline-offset: 2px;
+}
+
+.mc-footer__logo {
+  display: block;
+  block-size: var(--mc-footer-logo-height);
+  inline-size: auto;
+}
+
+.mc-footer__copyright {
+  margin: 0;
+  color: var(--cds-text-secondary, #525252);
+  font-size: 0.75rem;
+}
