@@ -193,7 +193,6 @@
 
 .mc-header__panel {
   position: absolute;
-  /* below the header, including its brand-coloured bottom line */
   inset-block-start: calc(100% + var(--mc-header-border-width));
   inset-inline: 0;
   overflow-y: auto;
@@ -235,6 +234,13 @@
   text-transform: uppercase;
 }
 
+.mc-header__panel .mc-header__nav-icon {
+  position: static;
+  flex-shrink: 0;
+  margin-inline-end: 0.75rem;
+  transform: none;
+}
+
 .mc-header__panel-link:hover {
   background: var(--cds-background-hover, rgb(141 141 141 / 0.12));
 }
@@ -263,7 +269,6 @@
   transform: rotate(180deg);
 }
 
-/* Dropdown children: indented, normal case like the desktop dropdown */
 .mc-header__panel-sublist .mc-header__panel-link {
   padding-inline-start: 2.5rem;
   font-weight: 400;
