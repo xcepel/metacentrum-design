@@ -10,3 +10,12 @@
 .cds--btn:not(.cds--btn--icon-only):not(:has(.cds--btn__icon)) {
   padding-inline-end: calc(var(--cds-layout-density-padding-inline-local) - 0.0625rem);
 }
+
+body {
+  font-family: var(--mc-font-family-default);
+  font-weight: var(--mc-font-weight-regular);
+}
+
+strong {
+  font-weight: var(--mc-font-weight-bold);
+}

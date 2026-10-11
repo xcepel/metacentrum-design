@@ -4,6 +4,7 @@ export default defineConfig({
   entry: {
     index: 'src/index.ts',
     foundation: 'src/foundation.ts',
+    'tokens/mantine-theme': 'src/tokens/generated/mantine-theme.ts',
   },
   format: ['esm'],
   dts: true,
