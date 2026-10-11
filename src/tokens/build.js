@@ -13,9 +13,12 @@ const CARBON_TOKENS = {
   'button-primary-active': 'color.brand.600',
   interactive: 'color.brand.400',
   'border-interactive': 'color.brand.400',
-  focus: 'color.brand.400',
+  focus: 'color.focus',
   'link-primary': 'color.brand.400',
   'link-primary-hover': 'color.brand.500',
+  'button-tertiary': 'color.brand.400',
+  'button-tertiary-hover': 'color.brand.500',
+  'button-tertiary-active': 'color.brand.600',
 };
 
 // Carbon sets tokens per theme class -> light themes only.
@@ -95,7 +98,7 @@ const sd = new StyleDictionary({
         { destination: 'tailwind-theme.css', format: 'mc/tailwind' },
       ],
     },
-    // For Carbon's Sass build (src/styles/*.scss)
+    // For src/styles/*.scss
     scss: {
       transformGroup: 'scss',
       prefix: 'mc',

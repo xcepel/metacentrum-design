@@ -19,3 +19,18 @@ body {
 strong {
   font-weight: var(--mc-font-weight-bold);
 }
+
+/* Focus ring for keyboard only */
+[class*='cds--']:focus:not(:focus-visible) {
+  --cds-focus: transparent;
+  --cds-button-focus-color: transparent;
+
+  outline: none;
+}
+
+/* Keep outline buttons outlined after a click */
+.cds--btn--tertiary:focus:not(:focus-visible):not(:hover) {
+  border-color: var(--cds-button-tertiary);
+  background-color: transparent;
+  color: var(--cds-button-tertiary);
+}

@@ -1,4 +1,4 @@
-// Carbon hard-codes IBM Plex; swap in our font. Must be loaded before any Carbon module.
+// Our font instead of IBM Plex. Load before any Carbon module.
 @use 'sass:string';
 @use '../tokens/generated/tokens' as t;
 @use '@carbon/type/scss/font-family' with (

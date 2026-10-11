@@ -6,7 +6,7 @@ import './States.css';
 const cls = (base: string, className?: string) => (className ? `${base} ${className}` : base);
 
 export interface LoadingStateProps {
-  /** Shown under the spinner, e.g. "Loading jobs…". */
+  /** Under the spinner. */
   label?: ReactNode;
   className?: string;
 }
@@ -25,7 +25,6 @@ export interface EmptyStateProps {
   description?: ReactNode;
   /** Defaults to a database icon. */
   icon?: ReactNode;
-  /** e.g. a button to create the first item. */
   action?: ReactNode;
   className?: string;
 }
@@ -44,11 +43,9 @@ export function EmptyState({ title, description, icon, action, className }: Empt
 }
 
 export interface ErrorStateProps {
-  /** Plain text, Carbon only takes a string. */
+  /** Plain text only. */
   title: string;
-  /** e.g. the error message. */
   description?: ReactNode;
-  /** e.g. a retry button. */
   action?: ReactNode;
   className?: string;
 }

@@ -5,3 +5,5 @@ export * from './PageHeader';
 export * from './States';
 export * from './Pagination';
 export * from './DataTable';
+export * from './Tabs';
+export * from './Button';

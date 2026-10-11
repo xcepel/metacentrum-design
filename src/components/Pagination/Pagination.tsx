@@ -3,7 +3,7 @@ import './Pagination.css';
 
 export const DEFAULT_PAGE_SIZES = [10, 25, 50, 100];
 
-/** Carbon's texts, for translation. Defaults are English. */
+/** Translations; defaults are English. */
 export type PaginationLabels = Pick<
   CarbonPaginationProps,
   | 'itemsPerPageText'
@@ -20,7 +20,7 @@ export interface PaginationProps {
   page: number;
   pageSize: number;
   totalItems: number;
-  /** Also fires on page size change, with page reset to 1. */
+  /** Page resets to 1 on size change. */
   onChange: (state: { page: number; pageSize: number }) => void;
   /** One size hides the page size picker. */
   pageSizes?: number[];

@@ -23,15 +23,14 @@ export interface DataTableSort {
 }
 
 export interface DataTableColumn<T> {
-  /** Unique; also the sort key passed to onSortChange. */
+  /** Also the sort key. */
   key: string;
   header: ReactNode;
   /** Defaults to row[key]. */
   render?: (row: T) => ReactNode;
   sortable?: boolean;
-  /** Direction of the first click. Defaults to asc. */
+  /** First-click direction; default asc. */
   firstSortDirection?: SortDirection;
-  /** e.g. '8rem' or '20%'. */
   width?: string;
   align?: 'start' | 'center' | 'end';
 }
@@ -40,28 +39,26 @@ export interface DataTableProps<T> {
   columns: DataTableColumn<T>[];
   rows: T[];
   rowKey: (row: T, index: number) => string | number;
-  /** Gets the event, so ctrl/middle-click can open a new tab. Rows also open on Enter. */
+  /** Gets the event, for ctrl/middle-click. Also fires on Enter. */
   onRowClick?: (row: T, event: MouseEvent | KeyboardEvent) => void;
 
-  /** Controlled: the app sorts (usually on the server). */
+  /** Controlled; the app sorts. */
   sort?: DataTableSort;
   onSortChange?: (sort: DataTableSort) => void;
 
-  /** Shows a search box in the toolbar. Debounce in the app if needed. */
-  search?: { value: string; onChange: (value: string) => void; placeholder?: string; /** For screen readers. */ label?: string };
-  /** Extra toolbar content, e.g. filters. */
+  /** Debounce in the app if needed. */
+  search?: { value: string; onChange: (value: string) => void; placeholder?: string; label?: string };
   toolbar?: ReactNode;
 
-  /** With rows, keeps them dimmed; without, shows a spinner. */
+  /** Dims existing rows, else shows a spinner. */
   loading?: boolean;
   loadingLabel?: ReactNode;
-  /** Shown instead of the rows. */
   error?: { title: string; description?: ReactNode; action?: ReactNode };
   emptyTitle?: ReactNode;
   emptyDescription?: ReactNode;
 
   pagination?: PaginationProps;
-  /** Scrolls rows under a sticky header, e.g. '70vh'. */
+  /** Sticky header, scrolling rows. */
   maxHeight?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   className?: string;

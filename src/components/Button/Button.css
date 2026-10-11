@@ -1,0 +1,34 @@
+/* Button UI */
+
+.mc-btn.cds--btn {
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mc-font-family-default);
+  font-weight: var(--mc-font-weight-bold);
+}
+
+.mc-btn--full-width.cds--btn {
+  justify-content: center;
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+.mc-btn__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.mc-btn__icon svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+/* Spinner in the label colour */
+.mc-btn .cds--loading {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.mc-btn .cds--loading__stroke {
+  stroke: currentColor;
+}

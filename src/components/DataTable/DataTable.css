@@ -1,6 +1,6 @@
 /* DataTable UI */
 
-/* Carbon's table, lightened: Carbon reads these vars, so hover/sort states follow */
+/* Lighter Carbon table, via Carbon's own vars */
 .mc-data-table {
   --cds-layer: var(--mc-table-row);
   --cds-layer-hover: var(--mc-table-row-hover);
@@ -9,7 +9,6 @@
   --cds-layer-selected: var(--mc-table-header-sorted);
   --cds-layer-selected-hover: var(--mc-table-header-hover);
   --cds-border-subtle: var(--mc-table-border);
-  --cds-focus: var(--mc-table-focus);
 
   overflow: hidden;
   inline-size: 100%;
@@ -18,7 +17,7 @@
   background: var(--mc-table-row);
 }
 
-/* Carbon's 2px top padding shows as a strip above the header */
+/* Strip above the header */
 .mc-data-table .cds--data-table-container {
   padding-block-start: 0;
 }
@@ -33,12 +32,7 @@
   outline-offset: -1px;
 }
 
-/* Keyboard focus only, not after a click */
-.mc-data-table :focus:not(:focus-visible) {
-  outline: none;
-}
-
-/* Carbon's toolbar is one fixed-height row; let search, filters and counts wrap on phones */
+/* Wrap the toolbar on phones */
 .mc-data-table .cds--table-toolbar {
   block-size: auto;
   min-block-size: 3rem;
@@ -75,7 +69,7 @@
   text-align: center;
 }
 
-/* Loading/empty/error rows: no hover, no divider */
+/* State rows: no hover or divider */
 .mc-data-table .mc-data-table__state-row td,
 .mc-data-table .mc-data-table__state-row:hover td {
   border-block-end: none;
