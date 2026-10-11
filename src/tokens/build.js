@@ -37,7 +37,7 @@ StyleDictionary.registerFormat({
 });
 
 // Tailwind v4 theme
-// `inline` makes utilities use var(--mc-*) directly, so load tokens.css too.
+// Needs tokens.css loaded too.
 const tailwindName = (path) => {
   const [group, ...rest] = path;
   if (group === 'color') {

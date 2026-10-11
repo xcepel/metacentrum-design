@@ -1,0 +1,21 @@
+/* PageContainer UI */
+
+.mc-page-container {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--mc-page-padding-block) var(--mc-page-padding-inline);
+}
+
+/* Tailwind sm */
+@media (min-width: 40rem) {
+  .mc-page-container {
+    padding: var(--mc-page-padding-block-wide) var(--mc-page-padding-inline-wide);
+  }
+}
+
+/* Carbon xlg */
+@media (min-width: 82rem) {
+  .mc-page-container {
+    padding-inline: var(--mc-page-padding-inline-max);
+  }
+}

@@ -8,7 +8,8 @@ export default defineConfig({
   },
   format: ['esm'],
   dts: true,
-  clean: true,
+  // Keep dist: wiping it breaks running apps mid-build
+  clean: false,
   sourcemap: true,
   external: ['react', 'react-dom'],
   loader: { '.png': 'dataurl', '.svg': 'dataurl' },
