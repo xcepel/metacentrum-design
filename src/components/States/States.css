@@ -1,0 +1,43 @@
+/* LoadingState, EmptyState, ErrorState UI */
+
+.mc-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--mc-page-state-padding) 1rem;
+  text-align: center;
+}
+
+.mc-state__icon {
+  display: inline-flex;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background: var(--cds-layer-01, #f4f4f4);
+  color: var(--cds-icon-secondary, #525252);
+}
+
+.mc-state__title {
+  margin: 0;
+  color: var(--cds-text-primary, #161616);
+  font-weight: var(--mc-font-weight-bold);
+}
+
+.mc-state__description {
+  margin: 0;
+  color: var(--cds-text-secondary, #525252);
+  font-size: 0.875rem;
+}
+
+.mc-state__action {
+  margin-block-start: 0.5rem;
+}
+
+/* Carbon caps notifications at 832px */
+.mc-error-state.cds--inline-notification {
+  max-inline-size: none;
+}
+
+.mc-error-state .mc-state__action {
+  margin-block-end: 0.75rem;
+}
