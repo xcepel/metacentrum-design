@@ -1,0 +1,99 @@
+/* DataTable UI */
+
+/* Carbon's table, lightened: Carbon reads these vars, so hover/sort states follow */
+.mc-data-table {
+  --cds-layer: var(--mc-table-row);
+  --cds-layer-hover: var(--mc-table-row-hover);
+  --cds-layer-accent: var(--mc-table-header);
+  --cds-layer-accent-hover: var(--mc-table-header-hover);
+  --cds-layer-selected: var(--mc-table-header-sorted);
+  --cds-layer-selected-hover: var(--mc-table-header-hover);
+  --cds-border-subtle: var(--mc-table-border);
+  --cds-focus: var(--mc-table-focus);
+
+  overflow: hidden;
+  inline-size: 100%;
+  border: 1px solid var(--mc-table-border);
+  border-radius: var(--mc-table-radius);
+  background: var(--mc-table-row);
+}
+
+/* Carbon's 2px top padding shows as a strip above the header */
+.mc-data-table .cds--data-table-container {
+  padding-block-start: 0;
+}
+
+.mc-data-table .cds--data-table th,
+.mc-data-table .cds--table-sort__flex {
+  font-weight: var(--mc-font-weight-regular);
+}
+
+.mc-data-table .cds--search-input:focus {
+  outline-width: 1px;
+  outline-offset: -1px;
+}
+
+/* Keyboard focus only, not after a click */
+.mc-data-table :focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Carbon's toolbar is one fixed-height row; let search, filters and counts wrap on phones */
+.mc-data-table .cds--table-toolbar {
+  block-size: auto;
+  min-block-size: 3rem;
+}
+
+.mc-data-table .cds--toolbar-content {
+  flex-wrap: wrap;
+  block-size: auto;
+  row-gap: 0.5rem;
+}
+
+.mc-data-table .cds--toolbar-search-container-persistent {
+  flex: 1 1 16rem;
+}
+
+.mc-data-table .cds--pagination {
+  border-block-start: 1px solid var(--mc-table-border);
+}
+
+.mc-data-table__row--clickable {
+  cursor: pointer;
+}
+
+.mc-data-table__row--clickable:focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: -2px;
+}
+
+.mc-data-table__cell--end {
+  text-align: end;
+}
+
+.mc-data-table__cell--center {
+  text-align: center;
+}
+
+/* Loading/empty/error rows: no hover, no divider */
+.mc-data-table .mc-data-table__state-row td,
+.mc-data-table .mc-data-table__state-row:hover td {
+  border-block-end: none;
+  background: var(--mc-table-row);
+}
+
+.mc-data-table--refreshing tbody {
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 150ms;
+}
+
+.mc-data-table__scroll {
+  overflow: auto;
+}
+
+.mc-data-table__scroll thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}

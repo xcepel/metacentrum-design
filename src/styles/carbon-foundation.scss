@@ -1,6 +1,8 @@
 // Carbon's reset and tokens, no components (@carbon/styles' index.scss minus components).
 // Resets element selectors, so apps import it in a low-priority layer.
 
+@use 'font';
+
 @forward '@carbon/styles/scss/config';
 @forward '@carbon/styles/scss/spacing';
 @forward '@carbon/styles/scss/border-radius';

@@ -1,6 +1,13 @@
 // Only the Carbon components ours use; class-scoped, so safe unlayered.
 // Add one @use per Carbon component a new component needs (dependencies come along).
 
+@use 'font';
+
 @use '@carbon/styles/scss/components/ui-shell'; // Header, MobileMenu
 @use '@carbon/styles/scss/components/loading'; // LoadingState
 @use '@carbon/styles/scss/components/notification'; // ErrorState
+@use '@carbon/styles/scss/components/data-table'; // DataTable
+@use '@carbon/styles/scss/components/data-table/sort'; // DataTable
+@use '@carbon/styles/scss/components/data-table/action'; // DataTable toolbar
+@use '@carbon/styles/scss/components/search'; // DataTable search
+@use '@carbon/styles/scss/components/pagination'; // Pagination

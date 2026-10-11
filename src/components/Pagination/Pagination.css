@@ -1,0 +1,10 @@
+/* Pagination UI */
+
+.mc-pagination.cds--pagination {
+  font-family: var(--mc-font-family-default);
+}
+
+.mc-pagination--fixed-size .cds--pagination__left > label,
+.mc-pagination--fixed-size .cds--pagination__left > .cds--select {
+  display: none;
+}

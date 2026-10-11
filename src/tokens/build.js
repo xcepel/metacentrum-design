@@ -95,6 +95,13 @@ const sd = new StyleDictionary({
         { destination: 'tailwind-theme.css', format: 'mc/tailwind' },
       ],
     },
+    // For Carbon's Sass build (src/styles/*.scss)
+    scss: {
+      transformGroup: 'scss',
+      prefix: 'mc',
+      buildPath: 'src/tokens/generated/',
+      files: [{ destination: '_tokens.scss', format: 'scss/variables' }],
+    },
     js: {
       transformGroup: 'js',
       buildPath: 'src/tokens/generated/',
