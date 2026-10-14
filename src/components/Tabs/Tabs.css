@@ -4,10 +4,18 @@
   font-family: var(--mc-font-family-default);
 }
 
-/* Full-width tab bar */
+/* Full-width bar with one thin line; tabs as wide as their labels */
 .mc-tabs .cds--tabs .cds--tab--list {
   inline-size: 100%;
-  border-block-end: 1px solid var(--mc-table-border);
+  box-shadow: inset 0 -1px 0 var(--mc-table-border);
+}
+
+.mc-tabs .cds--tabs .cds--tabs__nav-item {
+  flex: 0 0 auto;
+}
+
+.mc-tabs .cds--tabs .cds--tabs__nav-link:not(.cds--tabs__nav-item--selected, :hover) {
+  border-block-end-color: transparent;
 }
 
 .mc-tabs__label {

@@ -1,0 +1,121 @@
+/* Field UI: Carbon fields, bordered and rounded */
+
+.mc-field {
+  --cds-field: var(--mc-field-background);
+  --cds-field-hover: var(--mc-field-background);
+  --cds-border-strong: var(--mc-field-border);
+
+  font-family: var(--mc-font-family-default);
+}
+
+.mc-field .cds--label {
+  margin-block-end: 0.375rem;
+  color: var(--cds-text-primary, #161616);
+  font-size: 0.875rem;
+}
+
+.mc-field__required {
+  color: var(--cds-text-error, #da1e28);
+}
+
+/* The box: text inputs, textareas, number inputs, dropdowns and combo boxes */
+.mc-field .cds--text-input,
+.mc-field .cds--text-area,
+.mc-field .cds--number__input-wrapper,
+.mc-field .cds--list-box {
+  border: 1px solid var(--mc-field-border);
+  border-radius: var(--mc-field-radius);
+  background: var(--mc-field-background);
+  font-family: inherit;
+}
+
+.mc-field .cds--text-input:hover,
+.mc-field .cds--text-area:hover,
+.mc-field .cds--number__input-wrapper:hover,
+.mc-field .cds--list-box:hover {
+  border-color: var(--mc-field-border-hover);
+}
+
+/* Inner parts drop their own Carbon bottom line */
+.mc-field .cds--number input[type='number'],
+.mc-field .cds--number__control-btn,
+.mc-field .cds--list-box__field,
+.mc-field .cds--combo-box .cds--text-input {
+  border: none;
+  background: transparent;
+}
+
+.mc-field .cds--number__control-btn::before,
+.mc-field .cds--number__control-btn::after,
+.mc-field .cds--number__rule-divider {
+  display: none;
+}
+
+.mc-field .cds--number__input-wrapper {
+  overflow: hidden;
+}
+
+/* Focus: one grey ring on the box, not on inner parts */
+.mc-field .cds--text-input:focus,
+.mc-field .cds--text-area:focus,
+.mc-field .cds--number__input-wrapper:focus-within,
+.mc-field .cds--list-box:focus-within {
+  border-color: var(--cds-focus);
+  outline: 1px solid var(--cds-focus);
+  outline-offset: -1px;
+}
+
+.mc-field .cds--number input[type='number']:focus,
+.mc-field .cds--list-box__field:focus,
+.mc-field .cds--combo-box .cds--text-input:focus,
+.mc-field .cds--number__control-btn:focus {
+  outline: none;
+}
+
+/* Invalid: red border instead of Carbon's red outline */
+.mc-field .cds--text-input--invalid,
+.mc-field .cds--text-area--invalid,
+.mc-field .cds--number[data-invalid] .cds--number__input-wrapper,
+.mc-field .cds--list-box[data-invalid] {
+  border-color: var(--cds-support-error, #da1e28);
+  outline: none;
+}
+
+.mc-field .cds--number[data-invalid] input[type='number'],
+.mc-field .cds--list-box[data-invalid] .cds--list-box__field,
+.mc-field .cds--combo-box[data-invalid] .cds--text-input {
+  outline: none;
+}
+
+/* Disabled */
+.mc-field .cds--text-input:disabled,
+.mc-field .cds--text-area:disabled,
+.mc-field .cds--list-box--disabled,
+.mc-field .cds--number--disabled .cds--number__input-wrapper {
+  border-color: var(--mc-field-border);
+  background: var(--mc-field-background-disabled);
+}
+
+/* Dropdown menu: rounded, below the box */
+.mc-field .cds--list-box__menu {
+  margin-block-start: 0.25rem;
+  border: 1px solid var(--mc-field-border);
+  border-radius: var(--mc-field-radius);
+  background: var(--mc-field-background);
+}
+
+.mc-field .cds--list-box--expanded {
+  border-end-start-radius: var(--mc-field-radius);
+  border-end-end-radius: var(--mc-field-radius);
+}
+
+/* Checkbox: rounded box, brand when checked */
+.mc-field .cds--checkbox-label::before {
+  border-radius: 0.25rem;
+}
+
+.mc-field .cds--checkbox:checked + .cds--checkbox-label::before,
+.mc-field .cds--checkbox:indeterminate + .cds--checkbox-label::before {
+  border-color: var(--mc-color-brand-400);
+  background-color: var(--mc-color-brand-400);
+}
