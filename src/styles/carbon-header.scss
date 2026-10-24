@@ -1,0 +1,8 @@
+// Carbon CSS for <mc-header>'s shadow root, see build-shadow-css.js
+
+@use 'font';
+
+@use '@carbon/styles/scss/reset';
+@use '@carbon/styles/scss/components/ui-shell/header';
+@use '@carbon/styles/scss/components/button'; // header actions
+@use '@carbon/styles/scss/components/tooltip'; // action tooltips

@@ -1,20 +1,6 @@
-import { Launch, Logout, User } from '@carbon/icons-react';
-import {
-  Header as CarbonHeader,
-  HeaderGlobalAction,
-  HeaderGlobalBar,
-  HeaderMenu,
-  HeaderMenuButton,
-  HeaderMenuItem,
-  HeaderName,
-  HeaderNavigation,
-  SkipToContent,
-} from '@carbon/react';
-import { useEffect, useId, useState, type ElementType, type ReactNode } from 'react';
-import logoUrl from '../../assets/metacentrum-logo.svg';
-import './Header.css';
-import { MobileMenu } from './MobileMenu';
-import { useShrinkWrapNav } from './useShrinkWrapNav';
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
+import '../../elements/Header/mc-header';
+import type { McHeader, McHeaderNavigateDetail, McHeaderNavItem } from '../../elements/Header/mc-header';
 
 export interface HeaderNavItem {
   label: string;
@@ -73,31 +59,26 @@ export interface HeaderProps {
   closeMenuLabel?: string;
 }
 
-const MOBILE_QUERY = '(max-width: 65.98rem)';
-
-function DefaultLogo() {
-  return <img className="mc-header__logo" src={logoUrl} alt="" />;
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      'mc-header': import('react').DetailedHTMLProps<import('react').HTMLAttributes<McHeader>, McHeader>;
+    }
+  }
 }
 
-function NavLink({ item, linkAs }: { item: HeaderNavItem; linkAs?: ElementType }) {
-  const linkProps = item.external
-    ? { target: '_blank', rel: 'noopener noreferrer' }
-    : linkAs && { as: linkAs };
-  return (
-    <HeaderMenuItem href={item.href} isCurrentPage={item.active} {...linkProps}>
-      {item.icon && <span className="mc-header__nav-icon">{item.icon}</span>}
-      {item.label}
-      {item.external && <Launch className="mc-header__external-icon" aria-label="(otevře se v novém panelu)" />}
-    </HeaderMenuItem>
-  );
+const SLOT_STYLE: CSSProperties = { display: 'contents' };
+
+function toElementItem({ icon: _icon, children, ...item }: HeaderNavItem): McHeaderNavItem {
+  return children ? { ...item, children: children.map(toElementItem) } : item;
 }
 
 export function Header({
   title = 'MetaCentrum',
-  logo = <DefaultLogo />,
+  logo,
   homeHref = '/',
   navItems = [],
-  linkAs,
+  linkAs: LinkAs,
   actions = [],
   user,
   onLogout,
@@ -106,144 +87,95 @@ export function Header({
   openMenuLabel = 'Otevřít menu',
   closeMenuLabel = 'Zavřít menu',
 }: HeaderProps) {
-  const id = useId();
-  const panelId = `${id}-menu`;
-  const [menuOpen, setMenuOpen] = useState(false);
-  const UserTag = user?.href ? 'a' : 'div';
-  useShrinkWrapNav(id, [navItems]);
+  const ref = useRef<McHeader>(null);
+  const routerLinks = useRef<HTMLDivElement>(null);
+  const callbacks = useRef({ actions, onLogout, language });
+  callbacks.current = { actions, onLogout, language };
 
-  // Close on Escape and when the screen grows past the breakpoint
+  // Properties: React 18 would stringify objects into attributes
+  useLayoutEffect(() => {
+    const el = ref.current!;
+    el.appTitle = title;
+    el.homeHref = homeHref;
+    el.navItems = navItems.map(toElementItem);
+    el.actions = actions.map(({ label, active }) => ({ label, active }));
+    el.user = user;
+    el.logout = Boolean(onLogout);
+    el.logoutLabel = logoutLabel;
+    el.language = language && { label: language.label, ariaLabel: language.ariaLabel };
+    el.openMenuLabel = openMenuLabel;
+    el.closeMenuLabel = closeMenuLabel;
+  });
+
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      setMenuOpen(false);
-      document.getElementById(id)?.querySelector<HTMLElement>('.mc-header__menu-toggle')?.focus();
+    const el = ref.current!;
+    const onAction = (e: Event) => callbacks.current.actions[(e as CustomEvent<{ index: number }>).detail.index]?.onClick();
+    const onLogoutEvent = () => callbacks.current.onLogout?.();
+    const onLanguage = () => callbacks.current.language?.onClick();
+    const onNavigate = (e: Event) => {
+      const { key } = (e as CustomEvent<McHeaderNavigateDetail>).detail;
+      const link = routerLinks.current?.querySelector<HTMLElement>(`[data-mc-link="${key}"]`);
+      if (!link) return;
+      e.preventDefault();
+      link.click();
     };
-    const mobile = window.matchMedia(MOBILE_QUERY);
-    const onChange = () => !mobile.matches && setMenuOpen(false);
-    document.addEventListener('keydown', onKeyDown);
-    mobile.addEventListener('change', onChange);
+    el.addEventListener('mc-action', onAction);
+    el.addEventListener('mc-logout', onLogoutEvent);
+    el.addEventListener('mc-language', onLanguage);
+    el.addEventListener('mc-navigate', onNavigate);
     return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      mobile.removeEventListener('change', onChange);
+      el.removeEventListener('mc-action', onAction);
+      el.removeEventListener('mc-logout', onLogoutEvent);
+      el.removeEventListener('mc-language', onLanguage);
+      el.removeEventListener('mc-navigate', onNavigate);
     };
-  }, [menuOpen, id]);
-
-  const hasMenu = navItems.length > 0 || actions.length > 0 || Boolean(user) || Boolean(language);
+  }, []);
 
   return (
-    <CarbonHeader {...{ id }} aria-label={title} className="mc-header">
-      <SkipToContent>Přeskočit na obsah</SkipToContent>
-      {/* Carbon defaults the prefix to "IBM" */}
-      <HeaderName href={homeHref} prefix="" aria-label={title} {...(linkAs && { as: linkAs })}>
-        {logo}
-      </HeaderName>
-
-      {navItems.length > 0 && (
-        <HeaderNavigation aria-label={title}>
-          {navItems.map((item) =>
-            item.children ? (
-              <HeaderMenu
-                key={item.label}
-                menuLinkName={item.label}
-                aria-label={item.label}
-                isCurrentPage={item.active || item.children.some((c) => c.active)}
-              >
-                {item.children.map((child) => (
-                  <NavLink key={child.label} item={child} linkAs={linkAs} />
-                ))}
-              </HeaderMenu>
-            ) : (
-              <NavLink key={item.label} item={item} linkAs={linkAs} />
+    <mc-header ref={ref}>
+      {logo !== undefined && (
+        <span slot="logo" style={SLOT_STYLE}>
+          {logo}
+        </span>
+      )}
+      {navItems.map((item, i) => [
+        item.icon && (
+          <span key={`nav-icon-${i}`} slot={`nav-icon-${i}`} style={SLOT_STYLE}>
+            {item.icon}
+          </span>
+        ),
+        item.children?.map(
+          (child, j) =>
+            child.icon && (
+              <span key={`nav-icon-${i}-${j}`} slot={`nav-icon-${i}-${j}`} style={SLOT_STYLE}>
+                {child.icon}
+              </span>
             ),
+        ),
+      ])}
+      {actions.map((action, i) => (
+        <span key={`action-icon-${i}`} slot={`action-icon-${i}`} style={SLOT_STYLE}>
+          {action.icon}
+        </span>
+      ))}
+      {/* Unslotted, so hidden; clicked to route internal links */}
+      {LinkAs && (
+        <div ref={routerLinks} hidden>
+          <LinkAs href={homeHref} data-mc-link="home" tabIndex={-1} />
+          {navItems.map((item, i) =>
+            item.children
+              ? item.children.map(
+                  (child, j) =>
+                    !child.external &&
+                    child.href !== undefined && (
+                      <LinkAs key={`${i}-${j}`} href={child.href} data-mc-link={`nav-${i}-${j}`} tabIndex={-1} />
+                    ),
+                )
+              : !item.external &&
+                item.href !== undefined && <LinkAs key={i} href={item.href} data-mc-link={`nav-${i}`} tabIndex={-1} />,
           )}
-        </HeaderNavigation>
+        </div>
       )}
-
-      <HeaderGlobalBar>
-        {actions.length > 0 && (
-          <div className="mc-header__section">
-            {actions.map((action) => (
-              <HeaderGlobalAction
-                key={action.label}
-                aria-label={action.label}
-                onClick={action.onClick}
-                isActive={action.active}
-                tooltipAlignment="end"
-              >
-                {action.icon}
-              </HeaderGlobalAction>
-            ))}
-          </div>
-        )}
-        {user && (
-          <div className="mc-header__section">
-            <UserTag
-              className="mc-header__user"
-              {...(user.href
-                ? { href: user.href, target: '_blank', rel: 'noopener noreferrer' }
-                : {})}
-            >
-              <span className="mc-header__avatar" aria-hidden="true">
-                {user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : <User size={32} />}
-              </span>
-              <span className="mc-header__user-name">
-                {user.firstName}
-                <br />
-                {user.lastName}
-              </span>
-              {user.href && (
-                <Launch className="mc-header__external-icon" aria-label="(otevře se v novém panelu)" />
-              )}
-            </UserTag>
-            {onLogout && (
-              <HeaderGlobalAction aria-label={logoutLabel} onClick={onLogout} tooltipAlignment="end">
-                <Logout size={24} />
-              </HeaderGlobalAction>
-            )}
-          </div>
-        )}
-        {language && (
-          <div className="mc-header__section">
-            <HeaderGlobalAction
-              aria-label={language.ariaLabel ?? language.label}
-              onClick={language.onClick}
-              tooltipAlignment="end"
-              className="mc-header__language"
-            >
-              {language.label}
-            </HeaderGlobalAction>
-          </div>
-        )}
-      </HeaderGlobalBar>
-
-      {hasMenu && (
-        <>
-          {/* Carbon hides this above lg */}
-          <HeaderMenuButton
-            className="mc-header__menu-toggle"
-            aria-label={menuOpen ? closeMenuLabel : openMenuLabel}
-            aria-expanded={menuOpen}
-            aria-controls={panelId}
-            isActive={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-          />
-          {menuOpen && (
-            <MobileMenu
-              id={panelId}
-              navItems={navItems}
-              linkAs={linkAs}
-              actions={actions}
-              user={user}
-              onLogout={onLogout}
-              logoutLabel={logoutLabel}
-              language={language}
-              onNavigate={() => setMenuOpen(false)}
-            />
-          )}
-        </>
-      )}
-    </CarbonHeader>
+    </mc-header>
   );
 }

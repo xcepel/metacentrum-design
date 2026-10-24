@@ -8,6 +8,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./elements": {
+      "types": "./dist/elements.d.ts",
+      "import": "./dist/elements.js"
+    },
     "./styles.css": "./dist/index.css",
     "./foundation.css": "./dist/foundation.css",
     "./tokens.css": "./dist/tokens/variables.css",
@@ -21,11 +25,14 @@
     "dist"
   ],
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./src/elements/**",
+    "./dist/elements.js",
+    "./dist/chunk-*.js"
   ],
   "scripts": {
     "build:tokens": "node src/tokens/build.js",
-    "build:carbon-css": "sass --load-path=node_modules --no-source-map --quiet-deps src/styles/carbon-foundation.scss src/styles/generated/carbon-foundation.css && sass --load-path=node_modules --no-source-map --quiet-deps src/styles/carbon-components.scss src/styles/generated/carbon-components.css",
+    "build:carbon-css": "sass --load-path=node_modules --no-source-map --quiet-deps src/styles/carbon-foundation.scss src/styles/generated/carbon-foundation.css && sass --load-path=node_modules --no-source-map --quiet-deps src/styles/carbon-components.scss src/styles/generated/carbon-components.css && node src/styles/build-shadow-css.js",
     "build": "npm run build:tokens && npm run build:carbon-css && tsup && mkdir -p dist/tokens && cp src/tokens/generated/*.css dist/tokens/",
     "dev": "npm run build:tokens && npm run build:carbon-css && tsup --watch",
     "typecheck": "npm run build:tokens && tsc --noEmit",
@@ -50,6 +57,7 @@
   "dependencies": {
     "@carbon/icons-react": "^11.89.0",
     "@carbon/react": "^1.117.0",
-    "@carbon/styles": "^1.116.0"
+    "@carbon/styles": "^1.116.0",
+    "lit": "^3.3.3"
   }
 }

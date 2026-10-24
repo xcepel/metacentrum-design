@@ -1,3 +1,19 @@
+export const headerStyles = /* css */ `
+/* Carbon's <body> styles, so the page's don't leak in */
+:host {
+  display: contents;
+  color: var(--cds-text-primary, #161616);
+  font-family: var(--mc-font-family-default, Arial, Helvetica, sans-serif);
+  font-size: 1rem;
+  font-weight: var(--mc-font-weight-regular, 400);
+  letter-spacing: normal;
+  line-height: 1;
+  text-align: initial;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
 /* Carbon UI Shell header restyled */
 .mc-header.cds--header {
   block-size: var(--mc-header-height);
@@ -167,6 +183,21 @@
   background: var(--mc-color-brand-50);
 }
 
+/* Slotted icons inherit these (see slottedStyles) */
+.mc-header .cds--header__global .cds--header__action {
+  fill: var(--mc-color-brand-400);
+}
+
+.cds--btn.cds--btn--icon-only.cds--header__action:hover,
+.cds--btn.cds--btn--icon-only.cds--header__action:active,
+.cds--btn.cds--btn--icon-only.cds--header__action--active {
+  fill: var(--cds-icon-primary, #161616);
+}
+
+.mc-header__panel-action {
+  fill: currentColor;
+}
+
 .mc-header .cds--header__global .mc-header__language {
   font-size: 1rem;
   font-weight: 500;
@@ -319,3 +350,32 @@
   font-weight: 500;
   text-align: center;
 }
+`;
+
+/* Added to the page: shadow CSS can't reach inside slotted nodes */
+export const slottedStyles = /* css */ `
+mc-header .mc-header__logo {
+  display: block;
+  block-size: var(--mc-header-logo-height);
+  inline-size: auto;
+}
+
+mc-header > svg[slot^='nav-icon-'],
+mc-header > [slot^='nav-icon-'] svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+mc-header > svg[slot^='action-icon-'],
+mc-header > [slot^='action-icon-'] svg {
+  fill: inherit;
+}
+
+/* In the mobile menu */
+mc-header[menu-open] > svg[slot^='action-icon-'],
+mc-header[menu-open] > [slot^='action-icon-'] svg {
+  flex-shrink: 0;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+`;

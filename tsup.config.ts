@@ -1,16 +1,31 @@
 import { defineConfig } from 'tsup';
 
-export default defineConfig({
-  entry: {
-    index: 'src/index.ts',
-    foundation: 'src/foundation.ts',
-    'tokens/mantine-theme': 'src/tokens/generated/mantine-theme.ts',
+const loader = { '.png': 'dataurl', '.svg': 'dataurl' } as const;
+
+export default defineConfig([
+  {
+    entry: {
+      index: 'src/index.ts',
+      foundation: 'src/foundation.ts',
+      elements: 'src/elements/index.ts',
+      'tokens/mantine-theme': 'src/tokens/generated/mantine-theme.ts',
+    },
+    format: ['esm'],
+    dts: true,
+    // Keep dist: wiping it breaks running apps mid-build
+    clean: false,
+    sourcemap: true,
+    external: ['react', 'react-dom'],
+    loader,
   },
-  format: ['esm'],
-  dts: true,
-  // Keep dist: wiping it breaks running apps mid-build
-  clean: false,
-  sourcemap: true,
-  external: ['react', 'react-dom'],
-  loader: { '.png': 'dataurl', '.svg': 'dataurl' },
-});
+  {
+    // Self-contained, for sites without a bundler
+    entry: { 'mc-elements': 'src/elements/index.ts' },
+    format: ['esm'],
+    clean: false,
+    minify: true,
+    sourcemap: true,
+    noExternal: [/.*/],
+    loader,
+  },
+]);

@@ -1,14 +1,8 @@
-import type { ReactNode } from 'react';
-import cesnetLogoUrl from '../../assets/cesnet-logo.svg';
-import einfraLogoUrl from '../../assets/einfra-logo.svg';
-import metacentrumLogoUrl from '../../assets/metacentrum-logo.svg';
-import './Footer.css';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import '../../elements/Footer/mc-footer';
+import type { FooterLogo, McFooter } from '../../elements/Footer/mc-footer';
 
-export interface FooterLogo {
-  src: string;
-  alt: string;
-  href?: string;
-}
+export type { FooterLogo };
 
 export interface FooterProps {
   /** First row - a short description of the app. */
@@ -19,36 +13,29 @@ export interface FooterProps {
   copyright?: ReactNode;
 }
 
-const DEFAULT_LOGOS: FooterLogo[] = [
-  { src: metacentrumLogoUrl, alt: 'MetaCentrum', href: 'https://metacentrum.cz' },
-  { src: cesnetLogoUrl, alt: 'CESNET', href: 'https://www.cesnet.cz' },
-  { src: einfraLogoUrl, alt: 'e-INFRA CZ', href: 'https://www.e-infra.cz' },
-];
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      'mc-footer': import('react').DetailedHTMLProps<
+        import('react').HTMLAttributes<McFooter> & { info?: string; copyright?: string },
+        McFooter
+      >;
+    }
+  }
+}
 
-export function Footer({ info, logos = DEFAULT_LOGOS, copyright }: FooterProps) {
+export function Footer({ info, logos, copyright }: FooterProps) {
+  const ref = useRef<McFooter>(null);
+
+  // Property: React 18 would stringify an array into an attribute
+  useLayoutEffect(() => {
+    if (ref.current) ref.current.logos = logos;
+  }, [logos]);
+
   return (
-    <footer className="mc-footer">
-      <div className="mc-footer__inner">
-        {info && <div className="mc-footer__info">{info}</div>}
-
-        {logos.length > 0 && (
-          <ul className="mc-footer__logos">
-            {logos.map((logo) => (
-              <li key={logo.alt}>
-                {logo.href ? (
-                  <a href={logo.href} target="_blank" rel="noopener noreferrer">
-                    <img className="mc-footer__logo" src={logo.src} alt={logo.alt} />
-                  </a>
-                ) : (
-                  <img className="mc-footer__logo" src={logo.src} alt={logo.alt} />
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {copyright && <p className="mc-footer__copyright">{copyright}</p>}
-      </div>
-    </footer>
+    <mc-footer ref={ref}>
+      {info && <div slot="info">{info}</div>}
+      {copyright && <span slot="copyright">{copyright}</span>}
+    </mc-footer>
   );
 }

@@ -1,5 +1,3 @@
-import { useLayoutEffect } from 'react';
-
 function textHeight(link: HTMLElement) {
   const range = document.createRange();
   range.selectNodeContents(link);
@@ -47,7 +45,7 @@ function tightWidth(link: HTMLElement, currentWidth: number, height: number) {
   return Math.ceil(hi);
 }
 
-function fitLinks(header: HTMLElement) {
+export function fitLinks(header: HTMLElement) {
   const links = header.querySelectorAll<HTMLElement>('.cds--header__menu-bar > li > a');
   links.forEach((link) => link.style.removeProperty('inline-size'));
 
@@ -60,26 +58,21 @@ function fitLinks(header: HTMLElement) {
   }
 }
 
-export function useShrinkWrapNav(headerId: string, deps: unknown[]) {
-  useLayoutEffect(() => {
-    const header = document.getElementById(headerId);
-    if (!header) return;
+/** Returns a cleanup function. */
+export function shrinkWrapNav(header: HTMLElement) {
+  let frame = 0;
+  const schedule = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => fitLinks(header));
+  };
 
-    let frame = 0;
-    const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => fitLinks(header));
-    };
+  fitLinks(header);
+  const observer = new ResizeObserver(schedule);
+  observer.observe(header);
+  document.fonts?.ready.then(schedule);
 
-    fitLinks(header);
-    const observer = new ResizeObserver(schedule);
-    observer.observe(header);
-    document.fonts?.ready.then(schedule);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [headerId, ...deps]);
+  return () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+  };
 }
