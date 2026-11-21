@@ -14,6 +14,11 @@
   flex: 0 0 auto;
 }
 
+.mc-tabs .cds--tabs .cds--tabs__nav-item--selected {
+  border-block-end-color: var(--mc-tabs-indicator);
+  color: var(--mc-tabs-selected-text);
+}
+
 .mc-tabs .cds--tabs .cds--tabs__nav-link:not(.cds--tabs__nav-item--selected, :hover) {
   border-block-end-color: transparent;
 }

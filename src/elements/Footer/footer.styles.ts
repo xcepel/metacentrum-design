@@ -14,8 +14,8 @@ export const footerStyles = /* css */ `
 }
 
 footer {
-  border-block-start: var(--mc-footer-border-width) solid var(--mc-color-brand-400);
-  background: var(--cds-background, #ffffff);
+  border-block-start: var(--mc-footer-border-width) solid var(--mc-footer-accent);
+  background: var(--mc-footer-background, var(--cds-background, #ffffff));
   color: var(--cds-text-primary, #161616);
 }
 

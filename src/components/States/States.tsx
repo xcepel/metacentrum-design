@@ -42,6 +42,43 @@ export function EmptyState({ title, description, icon, action, className }: Empt
   );
 }
 
+export type AlertKind = 'error' | 'warning' | 'success' | 'info';
+
+export interface AlertProps {
+  /** error: red, warning: yellow (never orange, that is the brand), success: green, info: blue. */
+  kind?: AlertKind;
+  /** Plain text only. */
+  title: string;
+  description?: ReactNode;
+  action?: ReactNode;
+  /** Shows a close button. */
+  onClose?: () => void;
+  /** Defaults to alert for error, status otherwise. */
+  role?: 'alert' | 'status';
+  className?: string;
+}
+
+export function Alert({ kind = 'info', title, description, action, onClose, role, className }: AlertProps) {
+  return (
+    <InlineNotification
+      className={cls('mc-alert', className)}
+      kind={kind}
+      lowContrast
+      hideCloseButton={!onClose}
+      onClose={() => {
+        onClose?.();
+        // We render it; the app decides when to remove it.
+        return false;
+      }}
+      role={role ?? (kind === 'error' ? 'alert' : 'status')}
+      title={title}
+    >
+      {description && <div className="cds--inline-notification__subtitle">{description}</div>}
+      {action && <div className="mc-alert__action">{action}</div>}
+    </InlineNotification>
+  );
+}
+
 export interface ErrorStateProps {
   /** Plain text only. */
   title: string;
@@ -50,17 +87,6 @@ export interface ErrorStateProps {
   className?: string;
 }
 
-export function ErrorState({ title, description, action, className }: ErrorStateProps) {
-  return (
-    <InlineNotification
-      className={cls('mc-error-state', className)}
-      kind="error"
-      lowContrast
-      hideCloseButton
-      title={title}
-    >
-      {description && <div className="cds--inline-notification__subtitle">{description}</div>}
-      {action && <div className="mc-state__action">{action}</div>}
-    </InlineNotification>
-  );
+export function ErrorState({ className, ...rest }: ErrorStateProps) {
+  return <Alert kind="error" className={cls('mc-error-state', className)} {...rest} />;
 }

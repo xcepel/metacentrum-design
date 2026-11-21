@@ -42,20 +42,38 @@ const theme = createTheme({ ...mantineTheme });
 | Group         | Tokens                                                                                                      |
 | ------------- | ----------------------------------------------------------------------------------------------------------- |
 | `color.base`  | `orange`, `grey`, `light-grey`, `white`, `black` (brand manual colours)                                     |
-| `color.brand` | `50`–`950`, main colour is `400`                                                                            |
+| `color.brand` | `50`–`950`, main colour is `400` (see [Orange and contrast](#orange-and-contrast))                         |
+| `color.on-brand` | Text and icons on orange fills (`#161616`)                                                              |
 | `color.focus` | Keyboard focus outline                                                                                      |
+| `color.status` | `error`, `warning`, `success`, `info`, taken from the [e-INFRA design system](https://design-system.e-infra.cz/docs/components/primitives/alert). Each has `main` (icons, borders), `foreground` (text and icons on the fill), `text` (text on white), `background` (`main` at 50%); `error` also `strong`, `hover`, `active` for the danger button |
 | `font.family` | `default` (Arial)                                                                                           |
 | `font.weight` | `regular`, `bold`                                                                                           |
 | `radius`      | `button`                                                                                                    |
 | `page`        | `padding-block(-wide)`, `padding-inline(-wide, -max)`, `title-size(-small)`, `header-gap`, `state-padding` |
 | `table`       | `radius`, `border`, `row`, `row-hover`, `header`, `header-hover`, `header-sorted`                           |
-| `card`        | `radius`, `border`, `background`, `shadow`, `padding`, `padding-wide`                                       |
+| `card`        | `radius`, `border`, `background`, `shadow`, `accent`, `accent-width`, `padding`, `padding-wide`             |
+| `tabs`        | `indicator`                                                                                                 |
+| `page-header` | `background`, `text`, `link`, `padding`                                                                     |
 | `field`       | `radius`, `border`, `border-hover`, `background`, `background-disabled`                                     |
-| `header`      | `height`, `logo-height`, `border-width`, `nav-item-max-width`                                               |
-| `footer`      | `border-width`, `logo-height`, `max-width`                                                                  |
+| `header`      | `background`, `accent`, `icon`, `nav-current(-background, -weight)`, `nav-indicator`, `height`, `logo-height`, `border-width`, `sidebar-width` |
+| `footer`      | `accent`, `background`, `border-width`, `logo-height`, `max-width`                                          |
 
-The brand colour is also mapped onto Carbon's `--cds-*` tokens (buttons, links,
-focus), see `src/tokens/build.js`.
+The brand and status colours are also mapped onto Carbon's `--cds-*` tokens (buttons, links,
+focus, notifications, invalid fields, danger buttons), see `src/tokens/build.js`.
+
+### Orange and contrast
+
+The brand orange `#f27930` (`brand.400`) is 2.8:1 against white, below the WCAG AA minimum
+both for white text on orange and for orange text on white. It stays the main colour; text
+just uses different shades:
+
+| Use                                                            | Shade               | Contrast |
+| -------------------------------------------------------------- | ------------------- | -------- |
+| Fills (primary button, current item) and decoration (accent lines, card accent, title mark) | `400`, text on it `on-brand` | 6.5:1    |
+| State indicators (selected tab, current nav item, checked checkbox, focused field) | `500`               | 3.5:1    |
+| Text, links, outline and ghost buttons, header icons          | `700`               | 5.9:1    |
+
+Never put white text on `400`–`600`.
 
 ## React components
 
@@ -75,7 +93,7 @@ export function App() {
   return (
     <>
       <Header navItems={[{ label: 'Můj přehled', href: '/' }]} linkAs={RouterLink} />
-      {/* the header is fixed */}
+      {/* clears the mobile top bar; 0 on wide screens, where the sidebar offsets the page */}
       <main style={{ paddingTop: 'var(--mc-header-height)' }}>
         <PageContainer>
           <PageHeader title="Stav zdrojů" />
@@ -92,19 +110,20 @@ export function App() {
 receiving `href`. For React Router:
 `forwardRef(({ href, ...rest }, ref) => <Link ref={ref} to={href} {...rest} />)`.
 
-| Component | Main props |
-| --- | --- |
-| `Header` | `navItems` (`{ label, href, active, external, icon, children }`), `actions` (`{ label, icon, onClick, active }`), `user` (`{ firstName, lastName, avatarUrl, href }`), `onLogout`, `language` (`{ label, ariaLabel, onClick }`), `title`, `logo`, `homeHref`, `linkAs`. Fixed top bar; menu button on small screens |
-| `Footer` | `info`, `copyright`, `logos` (`{ src, alt, href }`, defaults to MetaCentrum, CESNET, e-INFRA CZ) |
-| `PageContainer` | `as`. Page content with responsive padding |
-| `PageHeader` | `title`, `icon`, `breadcrumbs` (`{ label, href }`), `actions`, `children` (below the title), `linkAs` |
-| `Card` | `title`, `actions`, `padding` (`md` \| `none`), `as` |
-| `Button` | `variant` (`primary` \| `secondary` \| `ghost` \| `danger`), `size`, `icon`, `loading`, `fullWidth`, `href` + `linkAs` to render a link |
-| `Tabs` | `tabs` (`{ id, label, icon, content }`), `selected`, `onChange` |
-| `DataTable` | `columns` (`{ key, header, render, sortable, width, align }`), `rows`, `rowKey`, `onRowClick`, `sort` + `onSortChange` (the app sorts), `search`, `toolbar`, `loading`, `error`, `emptyTitle`, `pagination`, `maxHeight` |
-| `Pagination` | `page` (1-based), `pageSize`, `totalItems`, `onChange`, `pageSizes`, `labels` |
-| `TextInput`, `Textarea`, `NumberInput`, `Select`, `Checkbox` | `label`, `description`, `error`, `required`; `Select`: `data` (strings or `{ value, label }`), `searchable` |
-| `LoadingState`, `EmptyState`, `ErrorState` | `label`; `title`, `description`, `icon`, `action` |
+| Component | Main props                                                                                                                                                                                                                                                                                    |
+| --- |-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Header` | `navItems` (`{ label, href, active, external, icon, children }`), `actions` (`{ label, icon, onClick, active }`), `user` (`{ firstName, lastName, avatarUrl, href }`), `onLogout`, `language` (`{ label, ariaLabel, onClick }`), `title`, `logo`; top bar with a menu button on small screens |
+| `Footer` | `info`, `copyright`, `logos` (`{ src, alt, href }`, defaults to MetaCentrum, CESNET, e-INFRA CZ)                                                                                                                                                                                              |
+| `PageContainer` | `as`. Page content with responsive padding                                                                                                                                                                                                                                                    |
+| `PageHeader` | `title`, `icon`, `breadcrumbs` (`{ label, href }`), `actions`, `children` (below the title), `linkAs`                                                                                                                                                                                         |
+| `Card` | `title`, `actions`, `padding` (`md` \| `none`), `as`                                                                                                                                                                                                                                          |
+| `Button` | `variant` (`primary` \| `secondary` \| `ghost` \| `danger`), `size`, `icon`, `loading`, `fullWidth`, `href` + `linkAs` to render a link                                                                                                                                                       |
+| `Tabs` | `tabs` (`{ id, label, icon, content }`), `selected`, `onChange`                                                                                                                                                                                                                               |
+| `DataTable` | `columns` (`{ key, header, render, sortable, width, align }`), `rows`, `rowKey`, `onRowClick`, `sort` + `onSortChange` (the app sorts), `search`, `toolbar`, `loading`, `error`, `emptyTitle`, `pagination`, `maxHeight`                                                                      |
+| `Pagination` | `page` (1-based), `pageSize`, `totalItems`, `onChange`, `pageSizes`, `labels`                                                                                                                                                                                                                 |
+| `TextInput`, `Textarea`, `NumberInput`, `Select`, `Checkbox` | `label`, `description`, `error`, `required`; `Select`: `data` (strings or `{ value, label }`), `searchable`                                                                                                                                                                                   |
+| `LoadingState`, `EmptyState`, `ErrorState` | `label`; `title`, `description`, `icon`, `action`                                                                                                                                                                                                                                             |
+| `Alert` | `kind` (`error` \| `warning` \| `success` \| `info`), `title` (plain text), `description`, `action`, `onClose` (shows a close button), `role`                                                                                                                                                 |
 
 ## Web components
 
@@ -142,6 +161,9 @@ are wrappers around them.)
 
 ### `<mc-header>`
 
+Fixed left sidebar from 66rem up: the page gets `padding-inline-start: var(--mc-header-sidebar-width)`
+and `--mc-header-height` becomes `0`. Below 66rem it is a top bar with a menu button.
+
 Objects go in as JSON attributes or as JS properties (`header.navItems = [...]`).
 
 | Attribute (property) | Value |
@@ -152,7 +174,6 @@ Objects go in as JSON attributes or as JS properties (`header.navItems = [...]`)
 | `logout` (`logout`) | Boolean; shows the logout button |
 | `language` (`language`) | `{ label, ariaLabel }` |
 | `app-title` (`appTitle`) | Accessible name; default `MetaCentrum` |
-| `home-href` (`homeHref`) | Logo link; default `/` |
 | `logout-label`, `open-menu-label`, `close-menu-label` | Texts (Czech by default) |
 
 | Slot | Content |

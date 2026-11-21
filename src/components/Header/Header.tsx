@@ -10,7 +10,7 @@ export interface HeaderNavItem {
   external?: boolean;
   /** Turns the item into a dropdown. */
   children?: HeaderNavItem[];
-  /** Leading icon. Not shown on a desktop dropdown trigger. */
+  /** Leading icon. */
   icon?: ReactNode;
 }
 
@@ -40,7 +40,6 @@ export interface HeaderProps {
   title?: string;
   /** Defaults to the MetaCentrum logo. */
   logo?: ReactNode;
-  homeHref?: string;
   navItems?: HeaderNavItem[];
   /**
    * Router link for internal links (SPAs). Gets `href`, so wrap React Router's Link:
@@ -73,10 +72,10 @@ function toElementItem({ icon: _icon, children, ...item }: HeaderNavItem): McHea
   return children ? { ...item, children: children.map(toElementItem) } : item;
 }
 
+/** Fixed left sidebar on wide screens; top bar with a menu button on small screens. */
 export function Header({
   title = 'MetaCentrum',
   logo,
-  homeHref = '/',
   navItems = [],
   linkAs: LinkAs,
   actions = [],
@@ -96,7 +95,6 @@ export function Header({
   useLayoutEffect(() => {
     const el = ref.current!;
     el.appTitle = title;
-    el.homeHref = homeHref;
     el.navItems = navItems.map(toElementItem);
     el.actions = actions.map(({ label, active }) => ({ label, active }));
     el.user = user;
@@ -161,7 +159,6 @@ export function Header({
       {/* Unslotted, so hidden; clicked to route internal links */}
       {LinkAs && (
         <div ref={routerLinks} hidden>
-          <LinkAs href={homeHref} data-mc-link="home" tabIndex={-1} />
           {navItems.map((item, i) =>
             item.children
               ? item.children.map(

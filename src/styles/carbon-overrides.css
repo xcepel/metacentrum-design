@@ -12,6 +12,7 @@
 }
 
 body {
+  background: var(--mc-page-background);
   font-family: var(--mc-font-family-default);
   font-weight: var(--mc-font-weight-regular);
 }
@@ -26,6 +27,12 @@ strong {
   --cds-button-focus-color: transparent;
 
   outline: none;
+}
+
+/* Primary button: dark text on the brand orange */
+.cds--btn--primary {
+  --cds-text-on-color: var(--mc-color-on-brand);
+  --cds-icon-on-color: var(--mc-color-on-brand);
 }
 
 /* Keep outline buttons outlined after a click */

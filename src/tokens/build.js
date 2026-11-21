@@ -10,15 +10,31 @@ const CARBON_TOKENS = {
   // action
   'button-primary': 'color.brand.400',
   'button-primary-hover': 'color.brand.500',
-  'button-primary-active': 'color.brand.600',
-  interactive: 'color.brand.400',
-  'border-interactive': 'color.brand.400',
+  'button-primary-active': 'color.brand.300',
+  interactive: 'color.brand.500',
+  'border-interactive': 'color.brand.500',
   focus: 'color.focus',
-  'link-primary': 'color.brand.400',
-  'link-primary-hover': 'color.brand.500',
-  'button-tertiary': 'color.brand.400',
-  'button-tertiary-hover': 'color.brand.500',
-  'button-tertiary-active': 'color.brand.600',
+  'link-primary': 'color.brand.700',
+  'link-primary-hover': 'color.brand.800',
+  'button-tertiary': 'color.brand.700',
+  'button-tertiary-hover': 'color.brand.800',
+  'button-tertiary-active': 'color.brand.900',
+  // status
+  'support-error': 'color.status.error.main',
+  'support-warning': 'color.status.warning.main',
+  'support-success': 'color.status.success.main',
+  'support-info': 'color.status.info.main',
+  // Carbon's default is orange, too close to the brand
+  'support-caution-major': 'color.status.warning.main',
+  'text-error': 'color.status.error.text',
+  'notification-background-error': 'color.status.error.background',
+  'notification-background-warning': 'color.status.warning.background',
+  'notification-background-success': 'color.status.success.background',
+  'notification-background-info': 'color.status.info.background',
+  'button-danger-primary': 'color.status.error.strong',
+  'button-danger-secondary': 'color.status.error.strong',
+  'button-danger-hover': 'color.status.error.hover',
+  'button-danger-active': 'color.status.error.active',
 };
 
 // Carbon sets tokens per theme class -> light themes only.
@@ -45,7 +61,7 @@ const tailwindName = (path) => {
   const [group, ...rest] = path;
   if (group === 'color') {
     const [kind] = rest;
-    if (kind === 'brand') return `color-${rest.join('-')}`;
+    if (kind === 'brand' || kind === 'status') return `color-${rest.join('-')}`;
     return null; // base: raw brand-manual values, use brand instead
   }
   if (path.join('.') === 'font.family.default') return 'font-sans';
@@ -77,7 +93,10 @@ StyleDictionary.registerFormat({
     const theme = {
       primaryColor: 'brand',
       primaryShade: MANTINE_STEPS.indexOf('400'),
+      autoContrast: true,
+      luminanceThreshold: 0.3,
       colors: { brand: scale('brand') },
+      components: { Anchor: { defaultProps: { c: 'brand.7' } } },
       fontFamily: Array.isArray(fontFamily) ? fontFamily.join(', ') : fontFamily,
       headings: { fontFamily: Array.isArray(fontFamily) ? fontFamily.join(', ') : fontFamily },
     };
