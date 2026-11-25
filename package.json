@@ -33,7 +33,8 @@
   "scripts": {
     "build:tokens": "node src/tokens/build.js",
     "build:carbon-css": "sass --load-path=node_modules --no-source-map --quiet-deps src/styles/carbon-foundation.scss src/styles/generated/carbon-foundation.css && sass --load-path=node_modules --no-source-map --quiet-deps src/styles/carbon-components.scss src/styles/generated/carbon-components.css && node src/styles/build-shadow-css.js",
-    "build": "npm run build:tokens && npm run build:carbon-css && tsup && mkdir -p dist/tokens && cp src/tokens/generated/*.css dist/tokens/",
+    "build": "npm run build:tokens && npm run build:carbon-css && tsup && node src/tokens/copy-css.js",
+    "prepare": "npm run build",
     "dev": "npm run build:tokens && npm run build:carbon-css && tsup --watch",
     "typecheck": "npm run build:tokens && tsc --noEmit",
     "playground": "npm run build:tokens && npm run build:carbon-css && vite"

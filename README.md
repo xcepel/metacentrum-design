@@ -4,8 +4,12 @@ The MetaCentrum look for new apps and for redesigning existing ones: design toke
 React components (built on IBM Carbon) and framework-free web components.
 
 ```sh
-npm install @metacentrum/design-system
+npm install github:xcepel/metacentrum-design
 ```
+
+npm builds the library on install (the `prepare` script). Import it as
+`@metacentrum/design-system`. Pin a version with `#<tag or commit>`,
+e.g. `github:xcepel/metacentrum-design#30de28a`.
 
 | Your project                                  | Use                                             |
 | --------------------------------------------- | ----------------------------------------------- |
