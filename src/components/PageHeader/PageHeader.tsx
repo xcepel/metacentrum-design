@@ -1,4 +1,5 @@
 import type { ElementType, ReactNode } from 'react';
+import { cx } from '../../utils/cx';
 import './PageHeader.css';
 
 export interface PageHeaderBreadcrumb {
@@ -31,7 +32,7 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <header className={className ? `mc-page-header ${className}` : 'mc-page-header'}>
+    <header className={cx('mc-page-header', className)}>
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav aria-label="Breadcrumb">
           <ol className="mc-page-header__breadcrumbs">

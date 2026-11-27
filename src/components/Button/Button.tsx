@@ -1,5 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes, type ElementType, type ReactElement, type ReactNode, type Ref } from 'react';
 import { Button as CarbonButton, Loading } from '@carbon/react';
+import { cx } from '../../utils/cx';
 import './Button.css';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -42,7 +43,7 @@ const ButtonImpl = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps
   },
   ref,
 ) {
-  const classes = ['mc-btn', fullWidth && 'mc-btn--full-width', className].filter(Boolean).join(' ');
+  const classes = cx('mc-btn', fullWidth && 'mc-btn--full-width', className);
   const link = href
     ? {
         href,

@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
 import { DataBase } from '@carbon/icons-react';
 import { InlineNotification, Loading } from '@carbon/react';
+import { cx } from '../../utils/cx';
 import './States.css';
-
-const cls = (base: string, className?: string) => (className ? `${base} ${className}` : base);
 
 export interface LoadingStateProps {
   /** Under the spinner. */
@@ -13,7 +12,7 @@ export interface LoadingStateProps {
 
 export function LoadingState({ label, className }: LoadingStateProps) {
   return (
-    <div className={cls('mc-state', className)} role="status" aria-live="polite">
+    <div className={cx('mc-state', className)} role="status" aria-live="polite">
       <Loading withOverlay={false} small description={typeof label === 'string' ? label : 'Loading'} />
       {label && <p className="mc-state__description">{label}</p>}
     </div>
@@ -31,7 +30,7 @@ export interface EmptyStateProps {
 
 export function EmptyState({ title, description, icon, action, className }: EmptyStateProps) {
   return (
-    <div className={cls('mc-state', className)}>
+    <div className={cx('mc-state', className)}>
       <span className="mc-state__icon" aria-hidden="true">
         {icon ?? <DataBase size={32} />}
       </span>
@@ -61,7 +60,7 @@ export interface AlertProps {
 export function Alert({ kind = 'info', title, description, action, onClose, role, className }: AlertProps) {
   return (
     <InlineNotification
-      className={cls('mc-alert', className)}
+      className={cx('mc-alert', className)}
       kind={kind}
       lowContrast
       hideCloseButton={!onClose}
@@ -88,5 +87,5 @@ export interface ErrorStateProps {
 }
 
 export function ErrorState({ className, ...rest }: ErrorStateProps) {
-  return <Alert kind="error" className={cls('mc-error-state', className)} {...rest} />;
+  return <Alert kind="error" className={cx('mc-error-state', className)} {...rest} />;
 }

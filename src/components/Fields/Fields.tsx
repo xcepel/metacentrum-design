@@ -15,6 +15,7 @@ import {
   TextArea,
   TextInput as CarbonTextInput,
 } from '@carbon/react';
+import { cx } from '../../utils/cx';
 import './Fields.css';
 
 /** Props shared by all fields; names follow Mantine to ease migration. */
@@ -58,8 +59,6 @@ function useField({ label, description, error, required, id, 'aria-label': ariaL
   };
 }
 
-const cls = (className?: string) => (className ? `mc-field ${className}` : 'mc-field');
-
 // --- TextInput
 
 export interface TextInputProps
@@ -76,7 +75,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
   const field = useField({ label, description, error, required, id });
   // Carbon types handlers for HTMLElement; the DOM node is the input either way
   const native = rest as Record<string, unknown>;
-  return <CarbonTextInput ref={ref} {...native} {...field} className={cls(className)} />;
+  return <CarbonTextInput ref={ref} {...native} {...field} className={cx('mc-field', className)} />;
 }) as Field<TextInputProps, HTMLInputElement>;
 
 // --- Textarea
@@ -93,7 +92,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   ref,
 ) {
   const field = useField({ label, description, error, required, id });
-  return <TextArea ref={ref} rows={rows} {...rest} {...field} className={cls(className)} />;
+  return <TextArea ref={ref} rows={rows} {...rest} {...field} className={cx('mc-field', className)} />;
 }) as Field<TextareaProps, HTMLTextAreaElement>;
 
 // --- NumberInput
@@ -131,7 +130,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
       allowEmpty
       value={value ?? ''}
       onChange={(_, state) => onChange?.(state.value === '' ? '' : Number(state.value))}
-      className={cls(className)}
+      className={cx('mc-field', className)}
     />
   );
 }) as Field<NumberInputProps, HTMLInputElement>;
@@ -189,7 +188,7 @@ export const Select = forwardRef<HTMLInputElement | HTMLButtonElement, SelectPro
     itemToString: (o: Option | null) => o?.label ?? '',
     selectedItem,
     onChange: ({ selectedItem: next }: { selectedItem?: Option | null }) => onChange?.(next?.value ?? null),
-    className: cls(className),
+    className: cx('mc-field', className),
   };
 
   return searchable ? (
@@ -240,7 +239,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
       invalid={field.invalid}
       invalidText={field.invalidText}
       onChange={(event) => onChange?.(event)}
-      className={cls(className)}
+      className={cx('mc-field', className)}
     />
   );
 }) as Field<CheckboxProps, HTMLInputElement>;

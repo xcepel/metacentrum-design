@@ -25,16 +25,70 @@ export const headerStyles = /* css */ `
 /* A div, so Carbon's a.cds--header__name layout is restated here */
 .mc-header .cds--header__name {
   display: flex;
-  flex-shrink: 0;
+  min-inline-size: 0;
   align-items: center;
   block-size: 100%;
-  padding-inline: 1.5rem 2rem;
+  padding-inline: 1.5rem 1rem;
 }
 
 .mc-header__logo {
   display: block;
+  flex-shrink: 0;
   block-size: var(--mc-header-logo-height);
   inline-size: auto;
+}
+
+.mc-header__app-name {
+  overflow: hidden;
+  min-inline-size: 0;
+  color: var(--mc-header-app-name, #5a5a5a);
+  font-size: 1rem;
+  font-weight: var(--mc-font-weight-bold, 700);
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-header__app {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-inline-size: 0;
+}
+
+/* Logo's dot size: 9.9 of its 118.9 height */
+.mc-header__app-dots {
+  display: block;
+  flex-shrink: 0;
+  align-self: flex-start;
+  block-size: calc(var(--mc-header-logo-height) * 19.8 / 118.9);
+  inline-size: auto;
+  fill: var(--mc-header-app-dots, #f27930);
+}
+
+.mc-header .mc-header__app {
+  margin-inline-start: 0.75rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--cds-border-subtle, #e0e0e0);
+}
+
+.mc-header .mc-header__app-name {
+  display: -webkit-box;
+  font-size: 0.875rem;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+@media (max-width: 30rem) {
+  :host {
+    --mc-header-logo-height: 2rem;
+  }
+
+  .mc-header .cds--header__name {
+    padding-inline-start: 1rem;
+  }
 }
 
 /* ---------- Navigation icons ---------- */
@@ -279,12 +333,29 @@ export const headerStyles = /* css */ `
 }
 
 .mc-sidebar__name {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--mc-header-background);
   display: flex;
   flex-shrink: 0;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-block: 1rem;
   min-block-size: 4.5rem;
   padding-inline: 1.5rem;
   border-block-end: 1px solid var(--cds-border-subtle, #e0e0e0);
+}
+
+.mc-sidebar .mc-header__app {
+  max-inline-size: 100%;
+}
+
+.mc-sidebar .mc-header__app-name {
+  max-inline-size: 100%;
+  white-space: normal;
 }
 
 .mc-sidebar .mc-header__panel-nav {
@@ -303,6 +374,7 @@ export const headerStyles = /* css */ `
 export const slottedStyles = /* css */ `
 mc-header .mc-header__logo {
   display: block;
+  flex-shrink: 0;
   block-size: var(--mc-header-logo-height);
   inline-size: auto;
 }

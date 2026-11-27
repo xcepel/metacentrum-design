@@ -37,7 +37,7 @@ export interface HeaderAction {
 }
 
 export interface HeaderProps {
-  title?: string;
+  appName?: string;
   /** Defaults to the MetaCentrum logo. */
   logo?: ReactNode;
   navItems?: HeaderNavItem[];
@@ -74,7 +74,7 @@ function toElementItem({ icon: _icon, children, ...item }: HeaderNavItem): McHea
 
 /** Fixed left sidebar on wide screens; top bar with a menu button on small screens. */
 export function Header({
-  title = 'MetaCentrum',
+  appName,
   logo,
   navItems = [],
   linkAs: LinkAs,
@@ -94,7 +94,7 @@ export function Header({
   // Properties: React 18 would stringify objects into attributes
   useLayoutEffect(() => {
     const el = ref.current!;
-    el.appTitle = title;
+    el.appName = appName;
     el.navItems = navItems.map(toElementItem);
     el.actions = actions.map(({ label, active }) => ({ label, active }));
     el.user = user;

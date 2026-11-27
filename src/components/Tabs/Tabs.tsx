@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Tab, TabList, TabPanel, TabPanels, Tabs as CarbonTabs } from '@carbon/react';
+import { cx } from '../../utils/cx';
 import './Tabs.css';
 
 export interface TabItem {
@@ -27,7 +28,7 @@ export function Tabs({ tabs, selected, onChange, 'aria-label': ariaLabel = 'Tabs
   const hasPanels = tabs.some((tab) => tab.content !== undefined);
 
   return (
-    <div className={className ? `mc-tabs ${className}` : 'mc-tabs'}>
+    <div className={cx('mc-tabs', className)}>
       <CarbonTabs selectedIndex={index} onChange={({ selectedIndex }) => onChange(tabs[selectedIndex].id)}>
         <TabList aria-label={ariaLabel}>
           {tabs.map((tab) => (

@@ -1,4 +1,5 @@
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
+import { cx } from '../../utils/cx';
 import './Card.css';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
@@ -11,7 +12,7 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
 }
 
 export function Card({ title, actions, padding = 'md', as: Tag = 'section', className, children, ...rest }: CardProps) {
-  const classes = ['mc-card', padding === 'none' && 'mc-card--flush', className].filter(Boolean).join(' ');
+  const classes = cx('mc-card', padding === 'none' && 'mc-card--flush', className);
   return (
     <Tag className={classes} {...rest}>
       {(title || actions) && (

@@ -13,6 +13,7 @@ import {
 } from '@carbon/react';
 import { Pagination, type PaginationProps } from '../Pagination';
 import { EmptyState, ErrorState, LoadingState } from '../States';
+import { cx } from '../../utils/cx';
 import './DataTable.css';
 
 export type SortDirection = 'asc' | 'desc';
@@ -130,7 +131,7 @@ export function DataTable<T>({
 
   return (
     <div
-      className={['mc-data-table', refreshing && 'mc-data-table--refreshing', className].filter(Boolean).join(' ')}
+      className={cx('mc-data-table', refreshing && 'mc-data-table--refreshing', className)}
       aria-busy={loading || undefined}
     >
       <TableContainer

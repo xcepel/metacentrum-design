@@ -59,7 +59,7 @@ const theme = createTheme({ ...mantineTheme });
 | `tabs`        | `indicator`                                                                                                 |
 | `page-header` | `background`, `text`, `link`, `padding`                                                                     |
 | `field`       | `radius`, `border`, `border-hover`, `background`, `background-disabled`                                     |
-| `header`      | `background`, `accent`, `icon`, `nav-current(-background, -weight)`, `nav-indicator`, `height`, `logo-height`, `border-width`, `sidebar-width` |
+| `header`      | `background`, `accent`, `app-name`, `app-dots`, `icon`, `nav-current(-background, -weight)`, `nav-indicator`, `height`, `logo-height`, `border-width`, `sidebar-width` |
 | `footer`      | `accent`, `background`, `border-width`, `logo-height`, `max-width`                                          |
 
 The brand and status colours are also mapped onto Carbon's `--cds-*` tokens (buttons, links,
@@ -96,7 +96,7 @@ import { Header, PageContainer, PageHeader, Button, Footer } from '@metacentrum/
 export function App() {
   return (
     <>
-      <Header navItems={[{ label: 'Můj přehled', href: '/' }]} linkAs={RouterLink} />
+      <Header appName="Rezervace zdrojů" navItems={[{ label: 'Můj přehled', href: '/' }]} linkAs={RouterLink} />
       {/* clears the mobile top bar; 0 on wide screens, where the sidebar offsets the page */}
       <main style={{ paddingTop: 'var(--mc-header-height)' }}>
         <PageContainer>
@@ -116,7 +116,7 @@ receiving `href`. For React Router:
 
 | Component | Main props                                                                                                                                                                                                                                                                                    |
 | --- |-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Header` | `navItems` (`{ label, href, active, external, icon, children }`), `actions` (`{ label, icon, onClick, active }`), `user` (`{ firstName, lastName, avatarUrl, href }`), `onLogout`, `language` (`{ label, ariaLabel, onClick }`), `title`, `logo`; top bar with a menu button on small screens |
+| `Header` | `navItems` (`{ label, href, active, external, icon, children }`), `actions` (`{ label, icon, onClick, active }`), `user` (`{ firstName, lastName, avatarUrl, href }`), `onLogout`, `language` (`{ label, ariaLabel, onClick }`), `appName`, `logo`; top bar with a menu button on small screens |
 | `Footer` | `info`, `copyright`, `logos` (`{ src, alt, href }`, defaults to MetaCentrum, CESNET, e-INFRA CZ)                                                                                                                                                                                              |
 | `PageContainer` | `as`. Page content with responsive padding                                                                                                                                                                                                                                                    |
 | `PageHeader` | `title`, `icon`, `breadcrumbs` (`{ label, href }`), `actions`, `children` (below the title), `linkAs`                                                                                                                                                                                         |
@@ -147,6 +147,7 @@ are wrappers around them.)
 
 ```php
 <mc-header
+  app-name="Rezervace zdrojů"
   nav-items='<?= htmlspecialchars(json_encode($nav), ENT_QUOTES) ?>'
   user='{"firstName": "Jana", "lastName": "Nováková"}'
   logout
@@ -177,7 +178,7 @@ Objects go in as JSON attributes or as JS properties (`header.navItems = [...]`)
 | `user` (`user`) | `{ firstName, lastName, avatarUrl, href }`; omit to hide the user area |
 | `logout` (`logout`) | Boolean; shows the logout button |
 | `language` (`language`) | `{ label, ariaLabel }` |
-| `app-title` (`appTitle`) | Accessible name; default `MetaCentrum` |
+| `app-name` (`appName`) | Name of the app, shown next to the logo (under it in the sidebar); header's accessible name is `MetaCentrum – <app-name>`. Below the name is the dot code of its first letter, like the `m` in the MetaCentrum logo (see below). Set it, so users can tell MetaCentrum apps apart |
 | `logout-label`, `open-menu-label`, `close-menu-label` | Texts (Czech by default) |
 
 | Slot | Content |
@@ -194,7 +195,17 @@ Objects go in as JSON attributes or as JS properties (`header.navItems = [...]`)
 | `mc-navigate` | An internal link is clicked; `detail.href`. Call `preventDefault()` to route client-side |
 
 Restyle from outside with `mc-header::part(header)`, e.g. a lower `z-index` so
-a UI library's modals cover the header.
+a UI library's modals cover the header. The app name is `::part(app-name)`, its dots `::part(app-dots)`.
+
+**App name dots.** The CESNET logo (`c`) and the MetaCentrum logo (`m`) encode their first
+letter in dots, as with the [CESNET ASCII dot generator](https://oskar456.github.io/asciidot.html):
+the lowercase letter as 7-bit ASCII, `1` an upper dot, `0` a lower one. The header does the same
+for the app name (`Rezervace` → `r` → `1110010`), with the logo's dot size and spacing,
+in `--mc-header-app-dots` (brand orange). Diacritics are dropped (`Č` → `c`); a name that doesn't
+start with an ASCII character gets no dots. The dots are decorative and hidden from screen readers.
+
+Also put the app name in `document.title` (e.g. `Stav zdrojů – Rezervace zdrojů – MetaCentrum`),
+so browser tabs and history are distinguishable too.
 
 ### `<mc-footer>`
 

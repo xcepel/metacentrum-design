@@ -1,6 +1,7 @@
 import { html, LitElement, nothing, unsafeCSS, type PropertyValues } from 'lit';
 import carbonStyles from '../../styles/generated/carbon-header.styles';
 import logoUrl from '../../assets/metacentrum-logo.svg';
+import { appDots } from '../../utils/app-dots';
 import { headerStyles, slottedStyles } from './header.styles';
 import { chevronDownIcon, closeIcon, launchIcon, logoutIcon, menuIcon, userIcon } from './icons';
 
@@ -60,7 +61,7 @@ export class McHeader extends LitElement {
   static styles = [unsafeCSS(carbonStyles), unsafeCSS(headerStyles)];
 
   static properties = {
-    appTitle: { attribute: 'app-title' },
+    appName: { attribute: 'app-name' },
     navItems: { attribute: 'nav-items', type: Array },
     actions: { type: Array },
     user: { type: Object },
@@ -75,7 +76,7 @@ export class McHeader extends LitElement {
     _slots: { state: true },
   };
 
-  declare appTitle: string;
+  declare appName: string | undefined;
   declare navItems: McHeaderNavItem[];
   declare actions: McHeaderAction[];
   declare user: McHeaderUser | undefined;
@@ -97,7 +98,6 @@ export class McHeader extends LitElement {
 
   constructor() {
     super();
-    this.appTitle = 'MetaCentrum';
     this.navItems = [];
     this.actions = [];
     this.logout = false;
@@ -208,11 +208,22 @@ export class McHeader extends LitElement {
     </div>`;
   }
 
+  get #label() {
+    return this.appName ? `MetaCentrum – ${this.appName}` : 'MetaCentrum';
+  }
+
+  #brand() {
+    return html`<slot name="logo"><img class="mc-header__logo" alt="" src=${logoUrl} /></slot>${this.appName
+        ? html`<span class="mc-header__app">
+            <span class="mc-header__app-name" part="app-name">${this.appName}</span>${appDots(this.appName)}
+          </span>`
+        : nothing}`;
+  }
+
   #sidebarRender() {
-    const { appTitle } = this;
-    return html`<aside aria-label=${appTitle} class="mc-sidebar" part="header">
+    return html`<aside aria-label=${this.#label} class="mc-sidebar" part="header">
       <a class="cds--skip-to-content" href=${SKIP_HREF} tabindex="0">${SKIP_LABEL}</a>
-      <div class="mc-sidebar__name"><slot name="logo"><img class="mc-header__logo" alt="" src=${logoUrl} /></slot></div>
+      <div class="mc-sidebar__name">${this.#brand()}</div>
       ${this.#panelContent()}
     </aside>`;
   }
@@ -317,13 +328,13 @@ export class McHeader extends LitElement {
 
   render() {
     if (this.#sidebar) return this.#sidebarRender();
-    const { appTitle, navItems, actions, user, language } = this;
+    const { navItems, actions, user, language } = this;
     const hasMenu = navItems.length > 0 || actions.length > 0 || Boolean(user) || Boolean(language);
     const menuLabel = this.menuOpen ? this.closeMenuLabel : this.openMenuLabel;
 
-    return html`<header aria-label=${appTitle} class="cds--header mc-header" part="header">
+    return html`<header aria-label=${this.#label} class="cds--header mc-header" part="header">
       <a class="cds--skip-to-content" href=${SKIP_HREF} tabindex="0">${SKIP_LABEL}</a>
-      <div class="cds--header__name"><slot name="logo"><img class="mc-header__logo" alt="" src=${logoUrl} /></slot></div>
+      <div class="cds--header__name">${this.#brand()}</div>
       ${hasMenu
         ? html`<button
               aria-expanded=${this.menuOpen ? 'true' : 'false'}
