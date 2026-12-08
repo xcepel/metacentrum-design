@@ -220,3 +220,11 @@ start with an ASCII character gets no dots. The dots are decorative and hidden f
 | `npm run build`        | Tokens + Carbon CSS + library build into `dist/` |
 | `npm run dev`          | Same, in watch mode                              |
 | `npm run typecheck`    | Type-check without emitting                      |
+
+## License
+
+[Apache License 2.0](LICENSE), © 2026 Kateřina Čepelková.
+
+The MetaCentrum, CESNET and e-INFRA CZ logos (`resources/logo/`, `src/assets/`) are trademarks of
+their owners and are not covered by this license. They are included only to brand MetaCentrum's
+own applications.

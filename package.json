@@ -2,6 +2,8 @@
   "name": "@metacentrum/design-system",
   "version": "0.1.0",
   "description": "Shared design tokens and React components for MetaCentrum web properties",
+  "license": "Apache-2.0",
+  "author": "Kateřina Čepelková",
   "type": "module",
   "exports": {
     ".": {
