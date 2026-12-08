@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 import cesnetLogoUrl from '../../assets/cesnet-logo.svg';
 import einfraLogoUrl from '../../assets/einfra-logo.svg';
 import metacentrumLogoUrl from '../../assets/metacentrum-logo.svg';

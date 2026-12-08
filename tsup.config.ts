@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 import { defineConfig } from 'tsup';
 
 const loader = { '.png': 'dataurl', '.svg': 'dataurl' } as const;

@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 // carbon-header.scss → generated/carbon-header.styles.ts, for shadow roots. Needs build:tokens.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';

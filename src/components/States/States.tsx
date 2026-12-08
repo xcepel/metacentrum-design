@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 import type { ReactNode } from 'react';
 import { DataBase } from '@carbon/icons-react';
 import { InlineNotification, Loading } from '@carbon/react';

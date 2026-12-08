@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 import { html, LitElement, nothing, unsafeCSS, type PropertyValues } from 'lit';
 import carbonStyles from '../../styles/generated/carbon-header.styles';
 import logoUrl from '../../assets/metacentrum-logo.svg';

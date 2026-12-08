@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 import { Pagination as CarbonPagination, type PaginationProps as CarbonPaginationProps } from '@carbon/react';
 import './Pagination.css';
 

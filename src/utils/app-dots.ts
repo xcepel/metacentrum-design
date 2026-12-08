@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 import { nothing, svg } from 'lit';
 
 /** CESNET dot code of the first letter, as in the logos: 7-bit ASCII, 1 = upper dot */

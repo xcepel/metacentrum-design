@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 // Style Dictionary config: tokens.json -> ./generated/*
 // Run with `npm run build:tokens`.
 import StyleDictionary from 'style-dictionary';

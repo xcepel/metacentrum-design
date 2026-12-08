@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import '../../elements/Footer/mc-footer';
 import type { FooterLogo, McFooter } from '../../elements/Footer/mc-footer';

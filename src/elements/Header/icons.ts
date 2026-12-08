@@ -1,3 +1,8 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+//
+// Icon paths from @carbon/icons, Copyright IBM Corp., Apache-2.0.
+
 // Carbon icons, inlined to avoid React
 import { html } from 'lit';
 

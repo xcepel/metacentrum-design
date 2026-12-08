@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
 import '../../elements/Header/mc-header';
 import type { McHeader, McHeaderNavigateDetail, McHeaderNavItem } from '../../elements/Header/mc-header';

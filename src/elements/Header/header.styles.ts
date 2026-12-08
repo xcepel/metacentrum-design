@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 export const headerStyles = /* css */ `
 /* Carbon's <body> styles, so the page's don't leak in */
 :host {

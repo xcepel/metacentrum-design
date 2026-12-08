@@ -1,3 +1,8 @@
+/*
+ * Copyright 2026 Kateřina Čepelková
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /*  Overrides for what Carbon hard-codes.
     Use --mc-* tokens;
     load after Carbon's CSS.

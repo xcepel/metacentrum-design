@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 import { forwardRef, type ButtonHTMLAttributes, type ElementType, type ReactElement, type ReactNode, type Ref } from 'react';
 import { Button as CarbonButton, Loading } from '@carbon/react';
 import { cx } from '../../utils/cx';

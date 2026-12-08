@@ -1,3 +1,6 @@
+// Copyright 2026 Kateřina Čepelková
+// SPDX-License-Identifier: Apache-2.0
+
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import './PageContainer.css';
