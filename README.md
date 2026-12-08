@@ -126,8 +126,8 @@ receiving `href`. For React Router:
 | `DataTable` | `columns` (`{ key, header, render, sortable, width, align }`), `rows`, `rowKey`, `onRowClick`, `sort` + `onSortChange` (the app sorts), `search`, `toolbar`, `loading`, `error`, `emptyTitle`, `pagination`, `maxHeight`                                                                      |
 | `Pagination` | `page` (1-based), `pageSize`, `totalItems`, `onChange`, `pageSizes`, `labels`                                                                                                                                                                                                                 |
 | `TextInput`, `Textarea`, `NumberInput`, `Select`, `Checkbox` | `label`, `description`, `error`, `required`; `Select`: `data` (strings or `{ value, label }`), `searchable`                                                                                                                                                                                   |
-| `LoadingState`, `EmptyState`, `ErrorState` | `label`; `title`, `description`, `icon`, `action`                                                                                                                                                                                                                                             |
-| `Alert` | `kind` (`error` \| `warning` \| `success` \| `info`), `title` (plain text), `description`, `action`, `onClose` (shows a close button), `role`                                                                                                                                                 |
+| `LoadingState`, `EmptyState`, `ErrorState` | `label`; `title`, `description`; EmptyState also `icon`, `action`                                                                                                                                                                                                                             |
+| `Alert` | `kind` (`error` \| `warning` \| `success` \| `info`), `title` (plain text), `description`, `onClose` (shows a close button), `role`                                                                                                                                                           |
 
 ## Web components
 
@@ -203,9 +203,6 @@ the lowercase letter as 7-bit ASCII, `1` an upper dot, `0` a lower one. The head
 for the app name (`Rezervace` → `r` → `1110010`), with the logo's dot size and spacing,
 in `--mc-header-app-dots` (brand orange). Diacritics are dropped (`Č` → `c`); a name that doesn't
 start with an ASCII character gets no dots. The dots are decorative and hidden from screen readers.
-
-Also put the app name in `document.title` (e.g. `Stav zdrojů – Rezervace zdrojů – MetaCentrum`),
-so browser tabs and history are distinguishable too.
 
 ### `<mc-footer>`
 

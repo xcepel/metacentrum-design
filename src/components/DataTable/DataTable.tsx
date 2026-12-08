@@ -54,7 +54,7 @@ export interface DataTableProps<T> {
   /** Dims existing rows, else shows a spinner. */
   loading?: boolean;
   loadingLabel?: ReactNode;
-  error?: { title: string; description?: ReactNode; action?: ReactNode };
+  error?: { title: string; description?: ReactNode };
   emptyTitle?: ReactNode;
   emptyDescription?: ReactNode;
 

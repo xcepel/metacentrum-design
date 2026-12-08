@@ -49,7 +49,6 @@ export interface AlertProps {
   /** Plain text only. */
   title: string;
   description?: ReactNode;
-  action?: ReactNode;
   /** Shows a close button. */
   onClose?: () => void;
   /** Defaults to alert for error, status otherwise. */
@@ -57,7 +56,7 @@ export interface AlertProps {
   className?: string;
 }
 
-export function Alert({ kind = 'info', title, description, action, onClose, role, className }: AlertProps) {
+export function Alert({ kind = 'info', title, description, onClose, role, className }: AlertProps) {
   return (
     <InlineNotification
       className={cx('mc-alert', className)}
@@ -73,7 +72,6 @@ export function Alert({ kind = 'info', title, description, action, onClose, role
       title={title}
     >
       {description && <div className="cds--inline-notification__subtitle">{description}</div>}
-      {action && <div className="mc-alert__action">{action}</div>}
     </InlineNotification>
   );
 }
@@ -82,7 +80,6 @@ export interface ErrorStateProps {
   /** Plain text only. */
   title: string;
   description?: ReactNode;
-  action?: ReactNode;
   className?: string;
 }
 

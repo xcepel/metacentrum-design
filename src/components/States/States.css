@@ -68,7 +68,3 @@
 .mc-alert.cds--inline-notification.cds--inline-notification--warning-alt .cds--inline-notification__icon path:first-of-type {
   opacity: 0;
 }
-
-.mc-alert__action {
-  margin-block: 0.5rem 0.75rem;
-}
