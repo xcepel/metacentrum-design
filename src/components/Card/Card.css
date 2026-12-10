@@ -11,8 +11,7 @@
   border: 1px solid var(--mc-card-border);
   border-radius: var(--mc-card-radius);
   background: var(--mc-card-background);
-  /* Top accent line inside the border; invisible at width 0 */
-  box-shadow: inset 0 var(--mc-card-accent-width) 0 var(--mc-card-accent), var(--mc-card-shadow);
+  box-shadow: var(--mc-card-shadow);
 }
 
 .mc-card--flush {

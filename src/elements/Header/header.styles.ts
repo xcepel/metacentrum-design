@@ -221,7 +221,7 @@ export const headerStyles = /* css */ `
 .mc-header__panel-group[data-current] {
   border-inline-start-color: var(--mc-header-nav-indicator);
   color: var(--mc-header-nav-current);
-  font-weight: max(500, var(--mc-header-nav-current-weight));
+  font-weight: 500;
 }
 
 /* Background on the page itself, not on its open group */
@@ -246,10 +246,6 @@ export const headerStyles = /* css */ `
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
-}
-
-.mc-header__panel-sublist .mc-header__panel-link[aria-current='page'] {
-  font-weight: max(400, var(--mc-header-nav-current-weight));
 }
 
 .mc-header__panel-footer {

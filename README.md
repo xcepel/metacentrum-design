@@ -4,12 +4,13 @@ The MetaCentrum look for new apps and for redesigning existing ones: design toke
 React components (built on IBM Carbon) and framework-free web components.
 
 ```sh
-npm install github:xcepel/metacentrum-design
+npm install git+https://github.com/xcepel/metacentrum-design.git
 ```
 
-npm builds the library on install (the `prepare` script). Import it as
-`@metacentrum/design-system`. Pin a version with `#<tag or commit>`,
-e.g. `github:xcepel/metacentrum-design#30de28a`.
+npm builds the library on install (the `prepare` script), so git must be installed, also in
+Docker images (`apk add --no-cache git` on Alpine). The lockfile pins the commit;
+`npm update @metacentrum/design-system` moves to the latest. Pin a version with
+`#<tag or commit>`. Import it as `@metacentrum/design-system`.
 
 | Your project                                  | Use                                             |
 | --------------------------------------------- | ----------------------------------------------- |
@@ -55,11 +56,11 @@ const theme = createTheme({ ...mantineTheme });
 | `radius`      | `button`                                                                                                    |
 | `page`        | `padding-block(-wide)`, `padding-inline(-wide, -max)`, `title-size(-small)`, `header-gap`, `state-padding` |
 | `table`       | `radius`, `border`, `row`, `row-hover`, `header`, `header-hover`, `header-sorted`                           |
-| `card`        | `radius`, `border`, `background`, `shadow`, `accent`, `accent-width`, `padding`, `padding-wide`             |
-| `tabs`        | `indicator`                                                                                                 |
-| `page-header` | `background`, `text`, `link`, `padding`                                                                     |
+| `card`        | `radius`, `border`, `background`, `shadow`, `padding`, `padding-wide`                                       |
+| `tabs`        | `indicator`, `selected-text`                                                                                |
+| `page-header` | `text`, `link`, `title-mark`, `title-mark-width`                                                            |
 | `field`       | `radius`, `border`, `border-hover`, `background`, `background-disabled`                                     |
-| `header`      | `background`, `accent`, `app-name`, `app-dots`, `icon`, `nav-current(-background, -weight)`, `nav-indicator`, `height`, `logo-height`, `border-width`, `sidebar-width` |
+| `header`      | `background`, `accent`, `app-name`, `app-dots`, `icon`, `nav-current(-background)`, `nav-indicator`, `height`, `logo-height`, `border-width`, `sidebar-width` |
 | `footer`      | `accent`, `background`, `border-width`, `logo-height`, `max-width`                                          |
 
 The brand and status colours are also mapped onto Carbon's `--cds-*` tokens (buttons, links,
@@ -73,7 +74,7 @@ just uses different shades:
 
 | Use                                                            | Shade               | Contrast |
 | -------------------------------------------------------------- | ------------------- | -------- |
-| Fills (primary button, current item) and decoration (accent lines, card accent, title mark) | `400`, text on it `on-brand` | 6.5:1    |
+| Fills (primary button, current item) and decoration (accent lines, title mark) | `400`, text on it `on-brand` | 6.5:1    |
 | State indicators (selected tab, current nav item, checked checkbox, focused field) | `500`               | 3.5:1    |
 | Text, links, outline and ghost buttons, header icons          | `700`               | 5.9:1    |
 

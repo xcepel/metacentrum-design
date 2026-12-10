@@ -10,9 +10,6 @@
   flex-direction: column;
   gap: 0.5rem;
   margin-block-end: var(--mc-page-header-gap);
-  padding: var(--mc-page-header-padding);
-  border-radius: var(--mc-card-radius);
-  background: var(--mc-page-header-background);
 }
 
 .mc-page-header__breadcrumbs {
