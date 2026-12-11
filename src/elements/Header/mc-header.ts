@@ -122,6 +122,8 @@ export class McHeader extends LitElement {
     this.#mobile.addEventListener('change', this.#onBreakpoint);
     this._isMobile = this.#mobile.matches;
     document.addEventListener('keydown', this.#onDocumentKeyDown);
+    document.addEventListener('pointerdown', this.#onDocumentPointerDown);
+    this.addEventListener('focusout', this.#onFocusOut);
   }
 
   disconnectedCallback() {
@@ -129,6 +131,8 @@ export class McHeader extends LitElement {
     this.#slotObserver.disconnect();
     this.#mobile?.removeEventListener('change', this.#onBreakpoint);
     document.removeEventListener('keydown', this.#onDocumentKeyDown);
+    document.removeEventListener('pointerdown', this.#onDocumentPointerDown);
+    this.removeEventListener('focusout', this.#onFocusOut);
   }
 
   protected willUpdate(changed: PropertyValues<this>) {
@@ -178,6 +182,15 @@ export class McHeader extends LitElement {
       this.menuOpen = false;
       this.renderRoot.querySelector<HTMLElement>('.mc-header__menu-toggle')?.focus();
     }
+  };
+
+  #onFocusOut = (event: FocusEvent) => {
+    const next = event.relatedTarget as Node | null;
+    if (this.menuOpen && next && next !== this && !this.contains(next)) this.menuOpen = false;
+  };
+
+  #onDocumentPointerDown = (event: PointerEvent) => {
+    if (this.menuOpen && !event.composedPath().includes(this)) this.menuOpen = false;
   };
 
   #navIcon(name: string) {
